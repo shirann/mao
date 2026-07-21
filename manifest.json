@@ -2,20 +2,21 @@
   "name": "毛泽东诗词鉴赏",
   "short_name": "诗词鉴赏",
   "description": "毛泽东诗词全集鉴赏，67首经典诗词配创作背景和思想解读",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#faf8f0",
   "theme_color": "#c0392b",
   "lang": "zh-CN",
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23c0392b' rx='40'/%3E%3Ctext x='96' y='125' font-size='100' text-anchor='middle' fill='%23d4af37' font-family='KaiTi, serif' font-weight='bold'%3E毛%3C/text%3E%3C/svg%3E",
+      "src": "https://api.iconify.design/icon-park-solid/book-open.svg?color=%23c0392b&width=192&height=192",
       "sizes": "192x192",
       "type": "image/svg+xml"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23c0392b' rx='100'/%3E%3Ctext x='256' y='330' text-anchor='middle' fill='%23d4af37' font-family='KaiTi, serif' font-size='260' font-weight='bold'%3E毛%3C/text%3E%3C/svg%3E",
+      "src": "https://api.iconify.design/icon-park-solid/book-open.svg?color=%23c0392b&width=512&height=512",
       "sizes": "512x512",
       "type": "image/svg+xml"
     }
