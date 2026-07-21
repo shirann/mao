@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#c0392b">
+    <title>毛泽东诗词鉴赏</title>
+    <link rel="manifest" href="./manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --color-red: #c0392b;
+            --color-red-dark: #8b0000;
+            --color-black: #2c2c2c;
+            --color-paper: #faf8f0;
+            --color-paper-dark: #f0ede4;
+            --color-gold: #d4af37;
+            --color-gray: #999;
+            --color-gray-light: #eee;
+            
+            --font-title: 'KaiTi', '楷体', 'STKaiti', serif;
+            --font-body: 'SimSun', '宋体', 'STSong', serif;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --tab-bar-height: 60px;
+            --nav-bar-height: 50px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-black);
+            background-color: var(--color-paper);
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            background: var(--color-paper);
+        }
+
+        /* 顶部导航栏 */
+        .nav-bar {
+            height: var(--nav-bar-height);
+            padding-top: env(safe-area-inset-top, 0);
+            background: linear-gradient(135deg, var(--color-red), var(--color-red-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 100;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-title {
+            font-family: var(--font-title);
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-left, .nav-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 0 16px;
+            font-size: 20px;
+        }
+
+        .nav-left { left: 0; }
+        .nav-right { right: 0; }
+
+        /* 页面容器 */
+        .page-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(20px);
+            transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal);
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        /* 底部导航栏 */
+        .tab-bar {
+            height: calc(var(--tab-bar-height) + var(--safe-bottom));
+            padding-bottom: var(--safe-bottom);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0,0,0,0.08);
+            display: flex;
+            position: relative;
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--color-gray);
+            padding: 6px 0;
+        }
+
+        .tab-item:active {
+            transform: scale(0.95);
+        }
+
+        .tab-item.active {
+            color: var(--color-red);
+        }
+
+        .tab-icon {
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .tab-label {
+            font-size: 11px;
+            font-family: var(--font-body);
+        }
+
+        /* ===== 首页 ===== */
+        .home-hero {
+            background: linear-gradient(135deg, var(--color-red), var(--color-red-dark));
+            color: white;
+            padding: 24px 20px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 12px;
+        }
+
+        .hero-stat {
+            flex: 1;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-md);
+            padding: 14px 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-family: var(--font-title);
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-gold);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .section {
+            padding: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 20px;
+            color: var(--color-red-dark);
+            font-weight: bold;
+        }
+
+        .section-more {
+            font-size: 13px;
+            color: var(--color-gold);
+            cursor: pointer;
+        }
+
+        /* 快速入口 */
+        .quick-entries {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .quick-entry {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 8px;
+            background: white;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quick-entry:active {
+            transform: scale(0.95);
+            background: var(--color-paper-dark);
+        }
+
+        .quick-entry-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.1), rgba(212, 175, 55, 0.15));
+        }
+
+        .quick-entry-label {
+            font-size: 13px;
+            color: var(--color-black);
+        }
+
+        /* 推荐诗词卡片 */
+        .recommend-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--color-red);
+        }
+
+        .recommend-card:active {
+            transform: scale(0.98);
+            box-shadow: var(--shadow-md);
+        }
+
+        .recommend-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, transparent 50%, rgba(192, 57, 43, 0.05) 50%);
+        }
+
+        .recommend-title {
+            font-family: var(--font-title);
+            font-size: 20px;
+            color: var(--color-red-dark);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .recommend-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .recommend-tag {
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--color-paper-dark);
+            color: #666;
+        }
+
+        .recommend-tag.gold {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--color-gold);
+        }
+
+        .recommend-preview {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            font-style: italic;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ===== 诗词页 ===== */
+        .search-bar {
+            position: sticky;
+            top: 0;
+            background: var(--color-paper);
+            z-index: 10;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--color-gray-light);
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 16px 0 40px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            font-size: 14px;
+            font-family: var(--font-body);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-gray);
+            font-size: 16px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .filter-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-chip {
+            flex-shrink: 0;
+            height: 32px;
+            padding: 0 14px;
+            border-radius: 16px;
+            background: white;
+            border: 1px solid var(--color-gray-light);
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-chip:active {
+            transform: scale(0.95);
+        }
+
+        .filter-chip.active {
+            background: var(--color-red);
+            color: white;
+            border-color: var(--color-red);
+        }
+
+        .sort-btn {
+            flex-shrink: 0;
+            height: 32px;
+            padding: 0 14px;
+            border-radius: 16px;
+            background: white;
+            border: 1px solid var(--color-gray-light);
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all var(--transition-fast);
+        }
+
+        .sort-btn:active {
+            transform: scale(0.95);
+        }
+
+        .poems-list {
+            padding: 12px 16px;
+            padding-bottom: calc(20px + var(--tab-bar-height));
+        }
+
+        .poem-item {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poem-item:active {
+            transform: scale(0.98);
+            background: var(--color-paper-dark);
+        }
+
+        .poem-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .poem-item-title {
+            font-family: var(--font-title);
+            font-size: 17px;
+            color: var(--color-red-dark);
+            font-weight: bold;
+        }
+
+        .poem-item-year {
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, var(--color-gold), #c4a030);
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .poem-item-period {
+            display: inline-block;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--color-paper-dark);
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .poem-item-preview {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.6;
+            font-style: italic;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 无结果 */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            color: var(--color-gray);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 14px;
+        }
+
+        /* ===== 分类页 ===== */
+        .category-section {
+            padding: 20px 16px;
+        }
+
+        .period-group {
+            margin-bottom: 24px;
+        }
+
+        .period-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .period-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-red), var(--color-red-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .period-name {
+            font-family: var(--font-title);
+            font-size: 18px;
+            color: var(--color-red-dark);
+            font-weight: bold;
+        }
+
+        .period-count {
+            font-size: 13px;
+            color: var(--color-gray);
+        }
+
+        .period-poems {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ===== 收藏页 ===== */
+        .favorites-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .favorites-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.4;
+        }
+
+        .favorites-title {
+            font-family: var(--font-title);
+            font-size: 20px;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .favorites-desc {
+            font-size: 14px;
+            color: var(--color-gray);
+        }
+
+        /* ===== 我的页 ===== */
+        .profile-header {
+            background: linear-gradient(135deg, var(--color-red), var(--color-red-dark));
+            color: white;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-gold), #c4a030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-family: var(--font-title);
+            font-weight: bold;
+            color: var(--color-red-dark);
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .profile-name {
+            font-family: var(--font-title);
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .profile-desc {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--color-gray-light);
+            margin: -20px 16px 0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-grid-item {
+            background: white;
+            padding: 16px 8px;
+            text-align: center;
+        }
+
+        .stats-grid-number {
+            font-family: var(--font-title);
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--color-red);
+        }
+
+        .stats-grid-label {
+            font-size: 12px;
+            color: var(--color-gray);
+            margin-top: 4px;
+        }
+
+        .menu-list {
+            margin: 20px 16px;
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            border-bottom: 1px solid var(--color-gray-light);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:active {
+            background: var(--color-paper-dark);
+        }
+
+        .menu-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 12px;
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.1), rgba(212, 175, 55, 0.15));
+        }
+
+        .menu-text {
+            flex: 1;
+            font-size: 15px;
+        }
+
+        .menu-arrow {
+            color: var(--color-gray);
+            font-size: 14px;
+        }
+
+        .about-section {
+            padding: 0 16px 30px;
+            text-align: center;
+        }
+
+        .about-logo {
+            font-family: var(--font-title);
+            font-size: 24px;
+            color: var(--color-red);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .about-version {
+            font-size: 12px;
+            color: var(--color-gray);
+        }
+
+        .about-copyright {
+            font-size: 12px;
+            color: var(--color-gray);
+            margin-top: 8px;
+        }
+
+        /* ===== 详情页 Sheet ===== */
+        .sheet-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-normal), visibility var(--transition-normal);
+        }
+
+        .sheet-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-height: 92vh;
+            background: var(--color-paper);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            z-index: 1001;
+            transform: translateY(100%);
+            transition: transform var(--transition-slow);
+            display: flex;
+            flex-direction: column;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .sheet.active {
+            transform: translateY(0);
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            margin: 10px auto 0;
+            flex-shrink: 0;
+        }
+
+        .sheet-header {
+            padding: 12px 20px 16px;
+            border-bottom: 1px solid var(--color-gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .sheet-title {
+            font-family: var(--font-title);
+            font-size: 20px;
+            color: var(--color-red-dark);
+            font-weight: bold;
+        }
+
+        .sheet-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--color-gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #666;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .sheet-close:active {
+            transform: scale(0.9);
+            background: #ddd;
+        }
+
+        .sheet-body {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px;
+            padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-tag {
+            font-size: 13px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(192, 57, 43, 0.1);
+            color: var(--color-red);
+        }
+
+        .detail-tag.gold {
+            background: rgba(212, 175, 55, 0.15);
+            color: #b8941f;
+        }
+
+        .detail-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 28px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: var(--font-title);
+            font-size: 17px;
+            line-height: 2.2;
+            white-space: pre-line;
+            color: var(--color-black);
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--color-gold);
+            position: relative;
+        }
+
+        .detail-content::before,
+        .detail-content::after {
+            content: '"';
+            font-size: 40px;
+            color: var(--color-gold);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+            position: absolute;
+        }
+
+        .detail-content::before {
+            top: 10px;
+            left: 16px;
+        }
+
+        .detail-content::after {
+            bottom: 10px;
+            right: 16px;
+            transform: rotate(180deg);
+        }
+
+        .collapse-section {
+            background: white;
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .collapse-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .collapse-header:active {
+            background: var(--color-paper-dark);
+        }
+
+        .collapse-title {
+            font-family: var(--font-title);
+            font-size: 16px;
+            color: var(--color-red-dark);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .collapse-icon {
+            font-size: 20px;
+            color: var(--color-gray);
+            transition: transform var(--transition-fast);
+        }
+
+        .collapse-section.open .collapse-icon {
+            transform: rotate(180deg);
+        }
+
+        .collapse-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-normal);
+        }
+
+        .collapse-section.open .collapse-body {
+            max-height: 1000px;
+        }
+
+        .collapse-content {
+            padding: 0 16px 16px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 0;
+            display: none;
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-item {
+            animation: fadeInUp 0.4s ease forwards;
+            opacity: 0;
+        }
+
+        @media (min-width: 481px) {
+            body {
+                background: #f0ede4;
+            }
+            .app {
+                box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部导航栏 -->
+        <div class="nav-bar">
+            <div class="nav-title" id="navTitle">毛泽东诗词</div>
+        </div>
+
+        <!-- 页面容器 -->
+        <div class="page-container">
+            <!-- 首页 -->
+            <div class="page active" id="page-home">
+                <div class="home-hero">
+                    <div class="hero-title">毛泽东诗词</div>
+                    <div class="hero-subtitle">领略伟人风采，探寻红色经典</div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="stat-number" id="statTotal">67</div>
+                            <div class="stat-label">经典诗词</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-number">64</div>
+                            <div class="stat-label">创作年限</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">历史时期</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">快速入口</div>
+                    </div>
+                    <div class="quick-entries">
+                        <div class="quick-entry" onclick="switchTab('poems')">
+                            <div class="quick-entry-icon">📚</div>
+                            <div class="quick-entry-label">全部诗词</div>
+                        </div>
+                        <div class="quick-entry" onclick="switchTab('category')">
+                            <div class="quick-entry-icon">📂</div>
+                            <div class="quick-entry-label">按时期分</div>
+                        </div>
+                        <div class="quick-entry" onclick="switchTab('poems'); setTimeout(()=>document.getElementById('searchInput').focus(),300)">
+                            <div class="quick-entry-icon">🔍</div>
+                            <div class="quick-entry-label">诗词搜索</div>
+                        </div>
+                        <div class="quick-entry" onclick="switchTab('favorites')">
+                            <div class="quick-entry-icon">⭐</div>
+                            <div class="quick-entry-label">我的收藏</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section" style="padding-top: 0;">
+                    <div class="section-header">
+                        <div class="section-title">每日推荐</div>
+                        <div class="section-more" onclick="switchTab('poems')">更多 →</div>
+                    </div>
+                    <div id="recommendList"></div>
+                </div>
+            </div>
+
+            <!-- 诗词页 -->
+            <div class="page" id="page-poems">
+                <div class="search-bar">
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" id="searchInput" placeholder="搜索诗词标题或内容...">
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-chip active" data-period="" onclick="filterByPeriod(this)">全部</div>
+                        <div class="filter-chip" data-period="青年时期" onclick="filterByPeriod(this)">青年时期</div>
+                        <div class="filter-chip" data-period="革命战争时期" onclick="filterByPeriod(this)">革命战争</div>
+                        <div class="filter-chip" data-period="建国后时期" onclick="filterByPeriod(this)">建国后</div>
+                        <div class="sort-btn" id="sortBtn" onclick="toggleSort()">
+                            <span id="sortIcon">↑</span>
+                            <span>年代</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="poems-list" id="poemsList"></div>
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">📖</div>
+                    <div class="empty-text">未找到相关诗词</div>
+                </div>
+            </div>
+
+            <!-- 分类页 -->
+            <div class="page" id="page-category">
+                <div class="category-section" id="categoryList"></div>
+            </div>
+
+            <!-- 收藏页 -->
+            <div class="page" id="page-favorites">
+                <div class="favorites-empty">
+                    <div class="favorites-icon">⭐</div>
+                    <div class="favorites-title">暂无收藏</div>
+                    <div class="favorites-desc">去诗词页发现你喜欢的作品吧</div>
+                </div>
+            </div>
+
+            <!-- 我的页 -->
+            <div class="page" id="page-profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">毛</div>
+                    <div class="profile-name">毛泽东诗词鉴赏</div>
+                    <div class="profile-desc">传承红色文化，弘扬诗词艺术</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stats-grid-item">
+                        <div class="stats-grid-number" id="profileTotal">67</div>
+                        <div class="stats-grid-label">诗词总数</div>
+                    </div>
+                    <div class="stats-grid-item">
+                        <div class="stats-grid-number">0</div>
+                        <div class="stats-grid-label">已收藏</div>
+                    </div>
+                    <div class="stats-grid-item">
+                        <div class="stats-grid-number">3</div>
+                        <div class="stats-grid-label">历史时期</div>
+                    </div>
+                </div>
+
+                <div class="menu-list">
+                    <div class="menu-item" onclick="switchTab('poems')">
+                        <div class="menu-icon">📚</div>
+                        <div class="menu-text">全部诗词</div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('category')">
+                        <div class="menu-icon">📂</div>
+                        <div class="menu-text">时期分类</div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('favorites')">
+                        <div class="menu-icon">⭐</div>
+                        <div class="menu-text">我的收藏</div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                </div>
+
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <div class="menu-icon">💡</div>
+                        <div class="menu-text">关于应用</div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-icon">📜</div>
+                        <div class="menu-text">使用说明</div>
+                        <div class="menu-arrow">›</div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <div class="about-logo">毛泽东诗词鉴赏</div>
+                    <div class="about-version">Version 1.0.0</div>
+                    <div class="about-copyright">仅供学习研究使用</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <div class="tab-bar">
+            <div class="tab-item active" data-tab="home" onclick="switchTab('home')">
+                <div class="tab-icon">🏠</div>
+                <div class="tab-label">首页</div>
+            </div>
+            <div class="tab-item" data-tab="poems" onclick="switchTab('poems')">
+                <div class="tab-icon">📖</div>
+                <div class="tab-label">诗词</div>
+            </div>
+            <div class="tab-item" data-tab="category" onclick="switchTab('category')">
+                <div class="tab-icon">📂</div>
+                <div class="tab-label">分类</div>
+            </div>
+            <div class="tab-item" data-tab="favorites" onclick="switchTab('favorites')">
+                <div class="tab-icon">⭐</div>
+                <div class="tab-label">收藏</div>
+            </div>
+            <div class="tab-item" data-tab="profile" onclick="switchTab('profile')">
+                <div class="tab-icon">👤</div>
+                <div class="tab-label">我的</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 详情页 Sheet -->
+    <div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet()"></div>
+    <div class="sheet" id="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <div class="sheet-title" id="sheetTitle"></div>
+            <div class="sheet-close" onclick="closeSheet()">✕</div>
+        </div>
+        <div class="sheet-body" id="sheetBody"></div>
+    </div>
+
+    <script>
+        const poems = [
+            {
+                id: 1,
+                title: "七绝·改诗赠父亲",
+                year: 1910,
+                period: "青年时期",
+                content: "孩儿立志出乡关，学不成名誓不还。\n埋骨何须桑梓地，人生无处不青山。",
+                background: "1910年秋，17岁的毛泽东离开家乡韶山冲，前往湘乡县立东山高等小学堂求学。临行前，他将此诗夹在父亲账簿中，以表决心。此诗原为日本僧人月性所作，毛泽东改写了末句。这是毛泽东现存最早的诗作之一，展现了他少年时代的远大志向和报国情怀。",
+                thought: "这首诗以质朴的语言表达了青年毛泽东走出乡关、求学成才的坚定决心。'学不成名誓不还'体现了其执着追求的精神，'埋骨何须桑梓地，人生无处不青山'则突破了传统乡土观念，展现了胸怀天下、四海为家的豪迈气概，预示着诗人日后投身革命的人生道路。"
+            },
+            {
+                id: 2,
+                title: "五言诗·湘江漫游联句",
+                year: 1914,
+                period: "青年时期",
+                content: "晚霭峰间起，归人江上行。\n云流千里远，人对一帆轻。\n空水苍茫望，辞锋慷慨情。\n残阳归马远，宿鸟弄明晴。",
+                background: "1914年，毛泽东在湖南省立第一师范学校求学期间，与同学萧子升等友人漫游湘江，即兴联句作诗。这首五言诗记录了青年毛泽东与友人湘江漫游的情景，反映了当时学子们寄情山水、畅谈抱负的校园生活，体现了毛泽东青年时代的文学修养。",
+                thought: "这首联句诗描绘了湘江傍晚的景色，意境开阔。'云流千里远，人对一帆轻'展现了青年学子开阔的胸襟和飘逸的情致，'辞锋慷慨情'则透露出他们指点江山、激扬文字的豪情。全诗格调清新，既有对自然美景的感悟，也蕴含着青年毛泽东对人生和理想的深刻思考。"
+            },
+            {
+                id: 3,
+                title: "七古·送纵宇一郎东行",
+                year: 1916,
+                period: "青年时期",
+                content: "云开衡岳积阴止，天马凤凰春树里。\n年少峥嵘屈贾才，山川奇才曾钟此。\n君行吾为发浩歌，鲲鹏击浪从兹始。\n洞庭湘水涨连天，艟艨巨舰直东指。\n无端散出一天愁，幸被东风吹万里。\n丈夫何事足萦怀，要将宇宙看秭米。\n沧海横流安足虑，世事纷纭何足理。\n管却自家身与心，胸中日月常新美。\n名世于今五百年，诸公碌碌皆余子。\n平浪官前友谊多，崇明对马衣带水。\n东瀛濯剑有书还，我返自崖君去矣。",
+                background: "1916年，毛泽东在长沙一师求学期间，好友罗章龙（化名纵宇一郎）即将东渡日本留学。毛泽东为之送行，写下这首七言古诗。当时正值新文化运动兴起前夕，青年学子们胸怀救国抱负，纷纷寻求救国真理。送别之际，毛泽东以诗相赠，表达对友人的期望和对国家命运的关切。",
+                thought: "这首送别诗气势恢宏，境界开阔。'年少峥嵘屈贾才，山川奇才曾钟此'赞美湘楚人才辈出，'鲲鹏击浪从兹始'寄寓对友人的殷切期望。'要将宇宙看秭米'展现了青年毛泽东宏大的宇宙观和人生格局，'沧海横流安足虑'则体现了以天下为己任的豪迈胸襟。全诗格调高昂，意境深远。"
+            },
+            {
+                id: 4,
+                title: "四言诗·祭母文",
+                year: 1919,
+                period: "青年时期",
+                content: "呜呼吾母，遽然而死。\n寿五十三，生有七子。\n七子余三，即东民覃。\n其他不育，二女二男。\n育吾兄弟，艰辛备历。\n摧折作磨，因此遭疾。\n中间万万，皆伤心史。\n不忍卒书，待徐温吐。\n今则欲言，只有两端。\n一则盛德，一则恨偏。\n吾母高风，首推博爱。\n远近亲疏，一皆覆载。\n恺恻慈祥，感动庶汇。\n爱力所及，原本真诚。\n不作诳言，不存欺心。\n整饬成性，一丝不诡。\n五德荦荦，乃其大端。\n合其人格，如在上焉。\n恨偏所在，三纲之末。\n有志未伸，有求不获。\n精神痛苦，以此为卓。\n天乎人欤，倾地一角。\n次则儿辈，育之成行。\n如果未熟，介在青黄。\n病时揽手，酸心结肠。\n但呼儿辈，各务为良。\n总兹所述，盛德所辉。\n必秉悃忱，则效不违。\n致于所恨，必补遗缺。\n今予后辈，所当共勉。\n养育深恩，春晖朝霭。\n报之何时，精禽大海。\n呜呼吾母，母终未死。\n躯壳虽隳，灵则万古。\n有生一日，皆报恩时。\n此时家奠，尽此一觞。\n后有言陈，与日俱长。\n尚飨！",
+                background: "1919年10月5日，毛泽东的母亲文七妹因病去世，享年53岁。当时毛泽东正在长沙从事革命活动，闻讯赶回韶山奔丧。在悲痛之中，毛泽东写下了这篇长篇四言祭文，深情追忆母亲的养育之恩和高尚品德。这是毛泽东诗词中最长的作品之一，字字含泪，句句动情。",
+                thought: "这篇祭文以四言古体写成，情感真挚深沉。'吾母高风，首推博爱'高度概括了母亲的品德，'育吾兄弟，艰辛备历'真实记录了母亲的辛劳。'有生一日，皆报恩时'表达了诗人对母亲永远的怀念和感恩。全文字里行间充满对母亲的敬爱和追思，也透露出诗人将化悲痛为力量、继续革命征程的决心。"
+            },
+            {
+                id: 5,
+                title: "虞美人·枕上",
+                year: 1921,
+                period: "青年时期",
+                content: "堆来枕上愁何状，江海翻波浪。\n夜长天色总难明，寂寞披衣起坐数寒星。\n\n晓来百念都灰烬，剩有离人影。\n一钩残月向西流，对此不抛眼泪也无由。",
+                background: "1921年，毛泽东与新婚妻子杨开慧分别，投身革命斗争。离愁别绪萦绕心头，夜晚难以入眠，写下这首词。这是毛泽东诗词中少有的婉约之作，真实反映了青年毛泽东作为普通人的情感世界。当时中国共产党成立不久，毛泽东为革命事业四处奔波，与家人聚少离多。",
+                thought: "这首词以婉约的笔调抒发了离愁别绪。'堆来枕上愁何状，江海翻波浪'以江海波浪喻愁情之深，'寂寞披衣起坐数寒星'描绘了孤寂难眠的情景。'一钩残月向西流，对此不抛眼泪也无由'以残月映衬离愁，情感真挚动人。全词展现了革命者丰富的情感世界，刚柔并济，别具一格。"
+            },
+            {
+                id: 6,
+                title: "贺新郎·别友",
+                year: 1923,
+                period: "青年时期",
+                content: "挥手从兹去。\n更那堪凄然相向，苦情重诉。\n眼角眉梢都似恨，热泪欲零还住。\n知误会前番书语。\n过眼滔滔云共雾，算人间知己吾和汝。\n人有病，天知否？\n\n今朝霜重东门路，照横塘半天残月，凄清如许。\n汽笛一声肠已断，从此天涯孤旅。\n凭割断愁丝恨缕。\n要似昆仑崩绝壁，又恰像台风扫寰宇。\n重比翼，和云翥。",
+                background: "1923年12月，毛泽东奉中央通知，由长沙去上海转广州，参加国民党第一次全国代表大会的筹备工作。临行前，他作此词赠给夫人杨开慧。当时国共合作即将开始，革命事业呼唤毛泽东远行。词中既有离别的深情，更有革命的豪情，展现了革命者为大家舍小家的崇高境界。",
+                thought: "这首词将儿女情长与革命豪情完美结合。'眼角眉梢都似恨，热泪欲零还住'细腻刻画了离别的不舍，'算人间知己吾和汝'表达了夫妻间深厚的感情。'要似昆仑崩绝壁，又恰像台风扫寰宇'以磅礴的气势表达了革命者投身事业的决心，'重比翼，和云翥'则寄托了未来重逢的期盼，境界崇高。"
+            },
+            {
+                id: 7,
+                title: "沁园春·长沙",
+                year: 1925,
+                period: "青年时期",
+                content: "独立寒秋，湘江北去，橘子洲头。\n看万山红遍，层林尽染；\n漫江碧透，百舸争流。\n鹰击长空，鱼翔浅底，万类霜天竞自由。\n怅寥廓，问苍茫大地，谁主沉浮？\n\n携来百侣曾游，忆往昔峥嵘岁月稠。\n恰同学少年，风华正茂；\n书生意气，挥斥方遒。\n指点江山，激扬文字，粪土当年万户侯。\n曾记否，到中流击水，浪遏飞舟？",
+                background: "1925年秋，毛泽东离开故乡韶山，去广州主持农民运动讲习所，途经长沙，重游橘子洲。面对湘江美丽的秋景，回忆起青年时代的革命斗争生活，写下了这首词。当时正值国共合作的大革命前夕，全国各地工农运动蓬勃发展，毛泽东在湖南领导农民运动，对革命前途充满信心。",
+                thought: "这首词通过对长沙秋景的描绘和对青年时代革命斗争生活的回忆，抒发了诗人对国家命运的关切和以天下为己任的豪情壮志。'问苍茫大地，谁主沉浮'表达了对革命领导权的深刻思考，'到中流击水，浪遏飞舟'展现了革命青年的英雄气概。全词气势磅礴，意境深远，体现了青年毛泽东的远大抱负和革命情怀。"
+            },
+            {
+                id: 8,
+                title: "菩萨蛮·黄鹤楼",
+                year: 1927,
+                period: "革命战争时期",
+                content: "茫茫九派流中国，沉沉一线穿南北。\n烟雨莽苍苍，龟蛇锁大江。\n\n黄鹤知何去？剩有游人处。\n把酒酹滔滔，心潮逐浪高！",
+                background: "1927年春，大革命处于危急关头。蒋介石发动'四一二'反革命政变，大批共产党人和革命群众遭到屠杀。毛泽东在武汉主持中央农民运动讲习所，面对严峻的革命形势，登上黄鹤楼，写下了这首词。当时国共合作即将破裂，革命前途未卜，毛泽东内心充满忧虑和愤慨。",
+                thought: "这首词以黄鹤楼为背景，通过对长江壮阔景象的描绘，抒发了诗人在革命危急关头的复杂心情。'烟雨莽苍苍'暗示革命形势的严峻，'龟蛇锁大江'象征反动势力对革命的封锁。'把酒酹滔滔，心潮逐浪高'表达了诗人面对困难时不屈的革命意志和昂扬的斗争精神，展现了革命者坚定的信念。"
+            },
+            {
+                id: 9,
+                title: "西江月·秋收起义",
+                year: 1927,
+                period: "革命战争时期",
+                content: "军叫工农革命，旗号镰刀斧头。\n匡庐一带不停留，要向潇湘直进。\n\n地主重重压迫，农民个个同仇。\n秋收时节暮云愁，霹雳一声暴动。",
+                background: "1927年9月，毛泽东根据八七会议精神，在湘赣边界领导发动了秋收起义。这是中国共产党独立领导武装斗争的开始。起义军打出'工农革命军'的旗帜，标志着人民军队的诞生。虽然起义最终受挫，但开辟了农村包围城市的革命道路，具有深远的历史意义。",
+                thought: "这首词以纪实手法记录了秋收起义的壮举。'军叫工农革命，旗号镰刀斧头'宣告了人民军队的性质，'地主重重压迫，农民个个同仇'揭示了阶级斗争的实质。'霹雳一声暴动'以形象比喻展现起义的磅礴气势。全词语言质朴有力，体现了革命武装斗争的正义性和人民性。"
+            },
+            {
+                id: 10,
+                title: "西江月·井冈山",
+                year: 1928,
+                period: "革命战争时期",
+                content: "山下旌旗在望，山头鼓角相闻。\n敌军围困万千重，我自岿然不动。\n\n早已森严壁垒，更加众志成城。\n黄洋界上炮声隆，报道敌军宵遁。",
+                background: "1928年8月，敌军趁红军主力离开井冈山之际，向井冈山根据地发动进攻。留守的黄洋界守军不足一营，凭借险要地形和人民群众的支持，击退了敌人的进攻。毛泽东闻讯后，写下了这首词赞颂黄洋界保卫战的胜利。这是井冈山斗争时期以少胜多的典型战例。",
+                thought: "这首词生动描绘了黄洋界保卫战的场景，歌颂了井冈山军民团结战斗的英雄气概。'我自岿然不动'体现了革命者面对强敌时的坚定沉着，'早已森严壁垒，更加众志成城'强调了军民团结的力量。全词表现了人民战争的威力，揭示了'兵民是胜利之本'的真理，展现了革命根据地的坚固防线。"
+            },
+            {
+                id: 11,
+                title: "清平乐·蒋桂战争",
+                year: 1929,
+                period: "革命战争时期",
+                content: "风云突变，军阀重开战。\n洒向人间都是怨，一枕黄粱再现。\n\n红旗跃过汀江，直下龙岩上杭。\n收拾金瓯一片，分田分地真忙。",
+                background: "1929年春，蒋介石与桂系军阀李宗仁、白崇禧之间爆发战争。毛泽东利用军阀混战的有利时机，率领红四军主力离开井冈山，向闽西进军，开辟了闽西革命根据地。在进军途中，写下了这首词。当时红军在闽西连战连捷，解放了龙岩、上杭等地，开展土地革命。",
+                thought: "这首词通过对比军阀混战和红军革命两个场景，揭露了军阀战争的罪恶，歌颂了土地革命的胜利。'洒向人间都是怨'批判了军阀战争给人民带来的苦难，'红旗跃过汀江'展现了红军势如破竹的进军气势。'分田分地真忙'生动描绘了土地革命的火热场景，表达了人民群众翻身解放的喜悦。"
+            },
+            {
+                id: 12,
+                title: "采桑子·重阳",
+                year: 1929,
+                period: "革命战争时期",
+                content: "人生易老天难老，岁岁重阳。\n今又重阳，战地黄花分外香。\n\n一年一度秋风劲，不似春光。\n胜似春光，寥廓江天万里霜。",
+                background: "1929年10月，毛泽东在福建上杭县城临江楼上养病期间，正值重阳节。当时红四军正在闽西开展革命斗争，毛泽东虽然身体有病，但精神饱满，面对战地的秋景，写下了这首词。这首词一扫古人重阳节的悲秋情调，展现了革命乐观主义精神。",
+                thought: "这首词以重阳节为题，却颠覆了传统重阳诗词的悲秋主题。'人生易老天难老'蕴含着辩证的哲理，'战地黄花分外香'赋予革命战争以诗意美。'胜似春光'表现出革命者对斗争生活的热爱，'寥廓江天万里霜'展现了开阔豪迈的胸襟。全词充满革命乐观主义精神，体现了诗人对革命前途的坚定信心。"
+            },
+            {
+                id: 13,
+                title: "如梦令·元旦",
+                year: 1930,
+                period: "革命战争时期",
+                content: "宁化、清流、归化，路隘林深苔滑。\n今日向何方，直指武夷山下。\n山下山下，风展红旗如画。",
+                background: "1930年1月，红四军主力离开闽西，向江西进军，以打破敌人的'会剿'。在行军途中，经过宁化、清流、归化等地，翻越武夷山，向江西挺进。毛泽东在行军途中写下了这首词，描绘了红军行军的壮丽场面。当时红军士气高昂，革命形势蓬勃发展。",
+                thought: "这首词以轻快的笔调描绘了红军行军的场景。'路隘林深苔滑'真实再现了行军的艰苦，'直指武夷山下'表现了红军坚定的进军方向。'风展红旗如画'以美丽的画面展现了红军的雄壮气势，寓意革命事业的蓬勃发展。全词节奏明快，充满革命豪情，体现了红军战士的英雄气概。"
+            },
+            {
+                id: 14,
+                title: "减字木兰花·广昌路上",
+                year: 1930,
+                period: "革命战争时期",
+                content: "漫天皆白，雪里行军情更迫。\n头上高山，风卷红旗过大关。\n\n此行何去？赣江风雪迷漫处。\n命令昨颁，十万工农下吉安。",
+                background: "1930年2月，红军在江西广昌一带集结，准备攻打吉安。当时正值隆冬，大雪纷飞，红军在风雪中行军。毛泽东在行军途中写下这首词，描绘了雪中行军的壮阔场面。此次行动是红军扩大根据地的重要战役，展现了工农武装的力量。",
+                thought: "这首词以雪中行军为题材，展现了红军的英雄气概。'漫天皆白，雪里行军情更迫'描绘了严寒环境下的紧迫气氛，'风卷红旗过大关'以动态画面展现红军的气势。'十万工农下吉安'以宏大的规模显示了人民战争的力量。全词格调豪迈，节奏紧凑，体现了红军战士一往无前的精神。"
+            },
+            {
+                id: 15,
+                title: "蝶恋花·从汀州向长沙",
+                year: 1930,
+                period: "革命战争时期",
+                content: "六月天兵征腐恶，万丈长缨要把鲲鹏缚。\n赣水那边红一角，偏师借重黄公略。\n\n百万工农齐踊跃，席卷江西直捣湘和鄂。\n国际悲歌歌一曲，狂飙为我从天落。",
+                background: "1930年6月，红军从福建汀州向长沙进军，试图攻打大城市。黄公略率红六军作为偏师配合主力作战。当时立三路线占据主导，要求红军攻打中心城市。虽然这次行动最终受挫，但词中展现了红军的声势和工农革命的力量。黄公略是毛泽东倚重的将领之一。",
+                thought: "这首词展现了红军进军的磅礴气势。'万丈长缨要把鲲鹏缚'以夸张手法表现红军的雄心，'赣水那边红一角，偏师借重黄公略'赞美了革命将领。'百万工农齐踊跃'描绘了群众运动的高涨，'国际悲歌歌一曲，狂飙为我从天落'以《国际歌》点题，将革命风暴渲染得淋漓尽致。"
+            },
+            {
+                id: 16,
+                title: "渔家傲·反第一次大'围剿'",
+                year: 1931,
+                period: "革命战争时期",
+                content: "万木霜天红烂漫，天兵怒气冲霄汉。\n雾满龙冈千嶂暗，齐声唤，前头捉了张辉瓒。\n\n二十万军重入赣，风烟滚滚来天半。\n唤起工农千百万，同心干，不周山下红旗乱。",
+                background: "1930年12月，蒋介石调集10万兵力对中央革命根据地发动第一次'围剿'。红军在毛泽东、朱德的指挥下，采取诱敌深入的方针，在龙冈地区伏击敌军，全歼敌第18师，活捉师长张辉瓒。这是红军以少胜多的经典战例，极大地鼓舞了革命士气。",
+                thought: "这首词生动描绘了第一次反'围剿'的胜利场景。'万木霜天红烂漫'以红色象征革命，'天兵怒气冲霄汉'展现了红军的英雄气概。'前头捉了张辉瓒'真实记录了战斗的辉煌战果。'唤起工农千百万，同心干'表达了人民战争的伟大力量，'不周山下红旗乱'借典故象征革命的摧枯拉朽之势。"
+            },
+            {
+                id: 17,
+                title: "渔家傲·反第二次大'围剿'",
+                year: 1931,
+                period: "革命战争时期",
+                content: "白云山头云欲立，白云山下呼声急，枯木朽株齐努力。\n枪林逼，飞将军自重霄入。\n\n七百里驱十五日，赣水苍茫闽山碧，横扫千军如卷席。\n有人泣，步步为营嗟何及！",
+                background: "1931年5月，蒋介石调集20万兵力发动第二次'围剿'。红军采取集中兵力、各个击破的方针，从5月16日至31日，十五天内横扫七百里，五战五捷，歼敌三万余人，粉碎了敌人的'围剿'。白云山战斗是其中关键一战，红军从山上猛冲而下，大败敌军。",
+                thought: "这首词描绘了第二次反'围剿'的辉煌胜利。'白云山头云欲立'以拟人手法赋予自然以战斗激情，'飞将军自重霄入'展现红军神兵天降的气势。'七百里驱十五日，横扫千军如卷席'以豪迈笔调记录连胜战绩，'有人泣，步步为营嗟何及'嘲讽敌人的失败，体现了革命者的胜利豪情。"
+            },
+            {
+                id: 18,
+                title: "菩萨蛮·大柏地",
+                year: 1933,
+                period: "革命战争时期",
+                content: "赤橙黄绿青蓝紫，谁持彩练当空舞？\n雨后复斜阳，关山阵阵苍。\n\n当年鏖战急，弹洞前村壁。\n装点此关山，今朝更好看。",
+                background: "1933年夏，毛泽东重临江西瑞金大柏地。1929年2月，红军曾在此地伏击尾追之敌，取得大柏地战斗的胜利，这是红四军主力下山后第一个重大胜利。重临旧地，毛泽东面对雨后彩虹和当年战斗留下的弹孔，抚今追昔，写下了这首词。",
+                thought: "这首词以绚丽的色彩描绘雨后景象。'赤橙黄绿青蓝紫，谁持彩练当空舞'以彩虹为喻，意境新奇。'当年鏖战急，弹洞前村壁'回忆激烈战斗，'装点此关山，今朝更好看'将战争痕迹化为装点河山的美景，体现了革命者的审美观和乐观精神，展现了革命胜利后对往昔斗争的深情回望。"
+            },
+            {
+                id: 19,
+                title: "清平乐·会昌",
+                year: 1934,
+                period: "革命战争时期",
+                content: "东方欲晓，莫道君行早。\n踏遍青山人未老，风景这边独好。\n\n会昌城外高峰，颠连直接东溟。\n战士指看南粤，更加郁郁葱葱。",
+                background: "1934年夏，第五次反'围剿'形势严峻，毛泽东受到排挤，离开领导岗位，在会昌养病。7月23日清晨，毛泽东登上会昌城外的高峰，面对壮丽景色，写下了这首词。当时红军正面临长征前的严峻局面，但毛泽东对未来仍充满信心，展现了革命者的乐观精神。",
+                thought: "这首词以登高远望为题材，抒发了诗人的豪情。'东方欲晓，莫道君行早'寓意革命事业任重道远，'踏遍青山人未老'表现了革命者的坚韧不拔。'风景这边独好'对根据地充满信心，'战士指看南粤，更加郁郁葱葱'展望未来，预示革命事业的前途光明。全词格调明快，充满积极向上的力量。"
+            },
+            {
+                id: 20,
+                title: "十六字令三首",
+                year: 1934,
+                period: "革命战争时期",
+                content: "其一\n山，快马加鞭未下鞍。惊回首，离天三尺三。\n\n其二\n山，倒海翻江卷巨澜。奔腾急，万马战犹酣。\n\n其三\n山，刺破青天锷未残。天欲堕，赖以拄其间。",
+                background: "这三首小令作于1934年至1935年长征途中。红军长征翻越无数崇山峻岭，毛泽东以山为题，写下三首十六字令。虽是小令，却气势磅礴，从不同角度描绘了山的形象，借山咏志，反映了长征艰苦卓绝的斗争和红军战士的英雄气概。",
+                thought: "三首小令以'山'为主题，各具特色。第一首'离天三尺三'写山之高，表现红军翻越险峰的豪迈；第二首'倒海翻江卷巨澜'写山之势，以万马奔腾喻群山起伏；第三首'刺破青天锷未残'写山之锐，'天欲堕，赖以拄其间'赋予山以擎天之柱的象征意义，暗喻革命力量支撑天地。"
+            },
+            {
+                id: 21,
+                title: "忆秦娥·娄山关",
+                year: 1935,
+                period: "革命战争时期",
+                content: "西风烈，长空雁叫霜晨月。\n霜晨月，马蹄声碎，喇叭声咽。\n\n雄关漫道真如铁，而今迈步从头越。\n从头越，苍山如海，残阳如血。",
+                background: "1935年2月，红军长征途中二渡赤水，回师黔北，攻克娄山关，二占遵义城。娄山关是黔北险要关口，地势险峻，易守难攻。红军经过激烈战斗，终于攻克这一险关，为遵义会议的召开创造了有利条件。毛泽东在战斗胜利后，写下了这首词。",
+                thought: "这首词以悲壮的笔调描绘了娄山关战斗的场景。'西风烈，长空雁叫霜晨月'渲染了严酷的环境和悲壮的氛围。'马蹄声碎，喇叭声咽'以细腻的笔触表现了行军的艰辛。'雄关漫道真如铁，而今迈步从头越'抒发了战胜困难的豪情，'苍山如海，残阳如血'以壮丽的景象象征革命的艰辛与壮烈。"
+            },
+            {
+                id: 22,
+                title: "七律·长征",
+                year: 1935,
+                period: "革命战争时期",
+                content: "红军不怕远征难，万水千山只等闲。\n五岭逶迤腾细浪，乌蒙磅礴走泥丸。\n金沙水拍云崖暖，大渡桥横铁索寒。\n更喜岷山千里雪，三军过后尽开颜。",
+                background: "1935年10月，红军长征即将到达陕北。毛泽东回顾长征历程，写下了这首气壮山河的诗。长征历时一年，行程二万五千里，经过11个省，翻越18座大山，跨过24条大河，突破了敌人的重重围追堵截，创造了人类历史上的奇迹。",
+                thought: "这首诗以磅礴的气势歌颂了红军长征的伟大壮举。'红军不怕远征难，万水千山只等闲'表现了红军的英雄气概和革命乐观主义精神。'五岭逶迤腾细浪，乌蒙磅礴走泥丸'以夸张的手法将险阻化为细浪泥丸，展现了红军蔑视困难的豪迈气概。'更喜岷山千里雪，三军过后尽开颜'表达了长征胜利在望的喜悦。"
+            },
+            {
+                id: 23,
+                title: "清平乐·六盘山",
+                year: 1935,
+                period: "革命战争时期",
+                content: "天高云淡，望断南飞雁。\n不到长城非好汉，屈指行程二万。\n\n六盘山上高峰，红旗漫卷西风。\n今日长缨在手，何时缚住苍龙？",
+                background: "1935年10月，毛泽东率领红军翻越六盘山，这是红军长征翻越的最后一座大山。翻过六盘山，红军即将到达陕北根据地。毛泽东登高远望，写下这首词，表达了长征胜利在望的豪情和继续革命的决心。'苍龙'指国民党反动派，寓意将革命进行到底。",
+                thought: "这首词以六盘山为背景，抒发了长征胜利在望的豪情。'天高云淡，望断南飞雁'描绘了辽阔的秋景，'不到长城非好汉'已成为千古名句，表现了不畏艰险的精神。'今日长缨在手，何时缚住苍龙'以'长缨'喻革命力量，表达了消灭反动派、夺取革命胜利的坚定决心和豪迈气概。"
+            },
+            {
+                id: 24,
+                title: "六言诗·给彭德怀同志",
+                year: 1935,
+                period: "革命战争时期",
+                content: "山高路远坑深，大军纵横驰奔。\n谁敢横刀立马？唯我彭大将军。",
+                background: "1935年10月，红军长征到达陕北，国民党骑兵尾追而来。彭德怀指挥红军在吴起镇设伏，大败敌军，为红军长征画上圆满句号。毛泽东闻捷大喜，写诗赠彭德怀，盛赞其军事才能和英雄气概。彭德怀收到诗后，将'唯我彭大将军'改为'唯我英勇红军'，传为佳话。",
+                thought: "这首六言诗以简练的语言赞美彭德怀将军。'山高路远坑深'概括了战场的艰险环境，'大军纵横驰奔'展现了红军的机动灵活。'谁敢横刀立马？唯我彭大将军'以设问形式突出彭德怀的英雄形象，气势豪迈。全诗虽短，却字字千钧，充分表达了毛泽东对将领的赏识和革命战友的深厚情谊。"
+            },
+            {
+                id: 25,
+                title: "沁园春·雪",
+                year: 1936,
+                period: "革命战争时期",
+                content: "北国风光，千里冰封，万里雪飘。\n望长城内外，惟余莽莽；\n大河上下，顿失滔滔。\n山舞银蛇，原驰蜡象，欲与天公试比高。\n须晴日，看红装素裹，分外妖娆。\n\n江山如此多娇，引无数英雄竞折腰。\n惜秦皇汉武，略输文采；\n唐宗宋祖，稍逊风骚。\n一代天骄，成吉思汗，只识弯弓射大雕。\n俱往矣，数风流人物，还看今朝。",
+                background: "1936年2月，毛泽东率军东征抗日，在陕西清涧县袁家沟遇大雪。面对北国壮丽的雪景，毛泽东写下了这首气势磅礴的词。当时红军长征胜利到达陕北，正准备东征抗日。这首词在1945年重庆谈判时公开发表，引起轰动，被誉为'千古绝唱'。",
+                thought: "这首词是毛泽东诗词的巅峰之作。上阕描绘北国雪景的壮丽，'山舞银蛇，原驰蜡象'赋予雪景以动态美，'欲与天公试比高'展现了革命的雄心壮志。下阕评点历史人物，'数风流人物，还看今朝'宣告无产阶级革命家才是真正的风流人物，体现了诗人对革命前途的坚定信心和宏大气魄。"
+            },
+            {
+                id: 26,
+                title: "临江仙·给丁玲同志",
+                year: 1936,
+                period: "革命战争时期",
+                content: "壁上红旗飘落照，西风漫卷孤城。\n保安人物一时新。\n洞中开宴会，招待出牢人。\n\n纤笔一枝谁与似？三千毛瑟精兵。\n阵图开向陇山东。\n昨天文小姐，今日武将军。",
+                background: "1936年11月，著名女作家丁玲从南京逃脱，到达陕北保安。毛泽东等领导人为她举行欢迎宴会。丁玲曾任中国文艺协会主任，后随军北上。毛泽东作词相赠，赞美这位'文小姐'转变为'武将军'的革命历程，体现了党对知识分子的重视和革命文艺的关怀。",
+                thought: "这首词以赠友形式赞美革命知识分子。'壁上红旗飘落照'描绘保安的革命氛围，'洞中开宴会，招待出牢人'体现对丁玲的热烈欢迎。'纤笔一枝谁与似？三千毛瑟精兵'高度评价革命文艺的力量，将笔与枪并列。'昨天文小姐，今日武将军'概括丁玲的转变，也象征知识分子在革命中的成长。"
+            },
+            {
+                id: 27,
+                title: "四言诗·祭黄帝陵",
+                year: 1937,
+                period: "革命战争时期",
+                content: "赫赫始祖，吾华肇造。\n胄衍祀绵，岳峨河浩。\n聪明睿智，光被遐荒。\n建此伟业，雄立东方。\n世变沧桑，中更蹉跌。\n越数千年，强邻蔑德。\n琉台不守，三韩为墟。\n辽海燕冀，汉奸何多！\n以地事敌，敌欲岂足？\n人执笞绳，我为奴辱。\n懿维我祖，命世之英。\n涿鹿奋战，区宇以宁。\n岂其苗裔，不武如斯。\n泱泱大国，让其沦胥。\n东等不才，剑屦俱奋。\n万里崎岖，为国效命。\n频年苦斗，备历险夷。\n匈奴未灭，何以家为。\n各党各界，团结坚固。\n不论军民，不分贫富。\n民族阵线，救国良方。\n四万万众，坚决抵抗。\n民主共和，改革内政。\n亿兆一心，战则必胜。\n还我河山，卫我国权。\n此物此志，永矢勿谖。\n经武整军，昭告列祖。\n实鉴临之，皇天后土。\n尚飨！",
+                background: "1937年3月，国共两党同派代表祭黄帝陵，毛泽东亲笔撰写了这篇祭文。时值抗日战争全面爆发前夕，民族危机深重。祭文以四言古体写成，借祭祖之机，号召全国各族人民团结抗日，共御外侮。这是以诗文为武器，进行抗日动员的重要文献。",
+                thought: "这篇祭文借祭黄帝陵抒发抗日救国的壮志。'赫赫始祖，吾华肇造'颂扬中华文明的源远流长，'强邻蔑德'揭露日本帝国主义的侵略。'匈奴未灭，何以家为'借霍去病典故表达抗日决心，'各党各界，团结坚固'号召建立抗日民族统一战线。'还我河山，卫我国权'掷地有声，体现了共产党人的爱国情怀。"
+            },
+            {
+                id: 28,
+                title: "五律·挽戴安澜将军",
+                year: 1943,
+                period: "革命战争时期",
+                content: "外侮需人御，将军赋采薇。\n师称机械化，勇夺虎罴威。\n浴血东瓜守，驱倭棠吉归。\n沙场竟殒命，壮志也无违。",
+                background: "1942年，国民党将领戴安澜率第200师赴缅甸抗日，浴血奋战，重创日军。5月在突围时身负重伤，不幸殉国，年仅38岁。1943年4月1日，广西全州举行戴安澜追悼会，毛泽东送挽诗以示哀悼，体现了共产党人超越党派、共御外侮的爱国情怀和对爱国将领的敬重。",
+                thought: "这首挽诗以五言律诗形式哀悼抗日英烈。'外侮需人御，将军赋采薇'以《诗经》典故赞颂戴安澜的爱国精神，'勇夺虎罴威'形容其英勇善战。'浴血东瓜守，驱倭棠吉归'概括其抗日功绩，'沙场竟殒命，壮志也无违'赞其虽死无憾。全诗庄重肃穆，体现了对民族英雄的崇高敬意。"
+            },
+            {
+                id: 29,
+                title: "七律·有田有地吾为主",
+                year: 1945,
+                period: "革命战争时期",
+                content: "有田有地吾为主，无法无天是为民。\n重庆有官皆墨吏，延安无屎不黄金。\n炸桥挖路为团结，夺地争城是斗争。\n遍地哀鸿满城血，无非一念救苍生。",
+                background: "1945年重庆谈判期间，毛泽东深入虎穴，与国民党进行和平谈判。但国民党方面毫无诚意，'双十协定'墨迹未干，蒋介石就发动内战。毛泽东在重庆期间目睹国民党统治区的腐败黑暗，写下这首诗，揭露国统区的黑暗，歌颂解放区的光明，表达救国救民的决心。",
+                thought: "这首诗以对比手法揭露国统区的黑暗。'有田有地吾为主，无法无天是为民'讽刺国民党官员的骄横，'重庆有官皆墨吏，延安无屎不黄金'对比两区的本质差异。'炸桥挖路为团结，夺地争城是斗争'揭露国民党假和平真内战的阴谋。'遍地哀鸿满城血，无非一念救苍生'表达救民于水火的革命情怀。"
+            },
+            {
+                id: 30,
+                title: "七律·人民解放军占领南京",
+                year: 1949,
+                period: "革命战争时期",
+                content: "钟山风雨起苍黄，百万雄师过大江。\n虎踞龙盘今胜昔，天翻地覆慨而慷。\n宜将剩勇追穷寇，不可沽名学霸王。\n天若有情天亦老，人间正道是沧桑。",
+                background: "1949年4月21日，毛泽东、朱德发布《向全国进军的命令》。4月23日，人民解放军占领南京，宣告了国民党反动统治的覆灭。毛泽东在北平香山双清别墅得知这一消息后，写下了这首气势恢宏的诗。这是中国革命胜利的重要标志。",
+                thought: "这首诗以磅礴的气势记录了人民解放军占领南京的历史时刻。'百万雄师过大江'展现了渡江战役的雄壮场面，'天翻地覆慨而慷'表达了革命胜利的豪情。'宜将剩勇追穷寇，不可沽名学霸王'强调了将革命进行到底的决心，'天若有情天亦老，人间正道是沧桑'以深刻的哲理揭示了历史发展的规律。"
+            },
+            {
+                id: 31,
+                title: "七律·和柳亚子先生",
+                year: 1949,
+                period: "建国后时期",
+                content: "饮茶粤海未能忘，索句渝州叶正黄。\n三十一年还旧国，落花时节读华章。\n牢骚太盛防肠断，风物长宜放眼量。\n莫道昆明池水浅，观鱼胜过富春江。",
+                background: "1949年3月，柳亚子先生作《感事呈毛主席》，诗中流露牢骚之意，表示要隐居。毛泽东读后，写下了这首和诗，劝慰柳亚子先生留在北京共商国是。当时正值新中国成立前夕，毛泽东希望团结各界人士共建新中国。",
+                thought: "这首诗体现了毛泽东的宽广胸襟和统战智慧。'饮茶粤海未能忘，索句渝州叶正黄'回顾了与柳亚子的交往，'牢骚太盛防肠断，风物长宜放眼量'劝导柳亚子放宽眼界，不要因个人得失而牢骚。'莫道昆明池水浅，观鱼胜过富春江'以委婉的方式邀请柳亚子留在北京，为新中国建设贡献力量。"
+            },
+            {
+                id: 32,
+                title: "浣溪沙·和柳亚子先生",
+                year: 1950,
+                period: "建国后时期",
+                content: "长夜难明赤县天，百年魔怪舞翩跹，人民五亿不团圆。\n一唱雄鸡天下白，万方乐奏有于阗，诗人兴会更无前。",
+                background: "1950年10月1日，新中国成立一周年国庆，各族代表在北京欢聚。柳亚子先生填词《浣溪沙》相贺，毛泽东步其韵和作此词。当时新中国刚成立一年，百废待兴，但人民翻身做主人，国家面貌焕然一新。词中回顾旧中国的苦难，歌颂新中国的诞生。",
+                thought: "这首词通过新旧对比，歌颂新中国的诞生。'长夜难明赤县天，百年魔怪舞翩跹'概括了旧中国的黑暗，'人民五亿不团圆'揭露了帝国主义和反动派的罪恶。'一唱雄鸡天下白'化用李贺诗句，宣告新中国的黎明，'万方乐奏有于阗'描绘各民族团结欢庆的盛况，'诗人兴会更无前'表达诗人的喜悦。"
+            },
+            {
+                id: 33,
+                title: "浣溪沙·和柳亚子先生（其二）",
+                year: 1950,
+                period: "建国后时期",
+                content: "颜斶齐王各命前，多年矛盾廓无边，而今一扫纪新元。",
+                background: "1950年11月4日，柳亚子先生再次填词，毛泽东又作此和词。词中借颜斶与齐王的故事，比喻历史上的阶级矛盾和斗争，赞美新中国一扫旧时代矛盾的崭新气象。当时正值抗美援朝初期，全国人民团结一心，保卫新生的人民政权。",
+                thought: "这首词以颜斶齐王的典故喻古今。'颜斶齐王各命前'借战国时颜斶面折齐王的故事，象征历史上被压迫者与统治者的斗争，'多年矛盾廓无边'概括了几千年的阶级对立。'而今一扫纪新元'宣告旧时代的结束和新纪元的开启，歌颂新中国消灭剥削、人民当家作主的伟大变革，意境深远。"
+            },
+            {
+                id: 34,
+                title: "浪淘沙·北戴河",
+                year: 1954,
+                period: "建国后时期",
+                content: "大雨落幽燕，白浪滔天，秦皇岛外打鱼船。\n一片汪洋都不见，知向谁边？\n\n往事越千年，魏武挥鞭，东临碣石有遗篇。\n萧瑟秋风今又是，换了人间。",
+                background: "1954年夏天，毛泽东在北戴河主持召开中央会议，研究第一个五年计划。在北戴河期间，毛泽东面对大海，回忆起曹操当年东临碣石的往事，写下了这首词。当时新中国正处于社会主义建设初期，国家面貌焕然一新。",
+                thought: "这首词通过古今对比，展现了新中国的巨大变化。'大雨落幽燕，白浪滔天'描绘了北戴河壮阔的海景，'往事越千年，魏武挥鞭'回顾了曹操的历史功绩。'萧瑟秋风今又是，换了人间'是全词的点睛之笔，借用曹操《观沧海》的意境，感叹时代的变迁，歌颂新中国的诞生，表达了革命胜利后的豪迈情怀。"
+            },
+            {
+                id: 35,
+                title: "七律·和周世钊同志",
+                year: 1955,
+                period: "建国后时期",
+                content: "春江浩荡暂徘徊，又踏层峰望眼开。\n风起绿洲吹浪去，雨从青野上山来。\n尊前谈笑人依旧，域外鸡虫事可哀。\n莫叹韶华容易逝，卅年仍到赫曦台。",
+                background: "1955年6月，毛泽东到湖南视察，重游橘子洲，登岳麓山。周世钊是毛泽东在湖南一师的老同学，时任湖南省副省长，陪同毛泽东游览。毛泽东写此诗和赠周世钊，回忆三十年前同游旧地，感慨岁月流逝。当时新中国已完成社会主义改造，国家蒸蒸日上。",
+                thought: "这首和诗以游历为线索，抒发情怀。'春江浩荡暂徘徊，又踏层峰望眼开'描绘湘江岳麓的壮丽景色，'风起绿洲吹浪去，雨从青野上山来'展现自然生机。'尊前谈笑人依旧'感叹友谊长存，'莫叹韶华容易逝，卅年仍到赫曦台'劝慰老友不必感伤岁月，体现了革命者的豁达胸襟。"
+            },
+            {
+                id: 36,
+                title: "五律·看山",
+                year: 1955,
+                period: "建国后时期",
+                content: "三上北高峰，杭州一望空。\n飞凤亭边树，桃花岭上风。\n热来寻扇子，冷去对美人。\n一片飘飘下，欢迎有晚鹰。",
+                background: "1955年，毛泽东在杭州主持起草宪法期间，多次攀登北高峰等杭州名山。这首五律记录了他登山远眺的所见所感。杭州的秀丽山水给诗人以深刻印象，飞凤亭、桃花岭、扇子岭、美人峰等杭州地名被巧妙融入诗中，体现了诗人对祖国山河的热爱。",
+                thought: "这首五律以白描手法描绘杭州山水。'三上北高峰，杭州一望空'展现登高远眺的开阔，'飞凤亭边树，桃花岭上风'巧嵌地名，意境优美。'热来寻扇子，冷去对美人'继续嵌入扇子岭、美人峰，诙谐风趣。'一片飘飘下，欢迎有晚鹰'以鹰喻己，意境悠远，体现了诗人在繁忙工作之余的闲适心情。"
+            },
+            {
+                id: 37,
+                title: "七绝·莫干山",
+                year: 1955,
+                period: "建国后时期",
+                content: "翻身复进七人房，回首峰峦入莽苍。\n四十八盘才走过，风驰又已到钱塘。",
+                background: "1955年，毛泽东游莫干山后乘车返回杭州。莫干山在浙江德清县，以竹海云雾著称。'七人房'指七座轿车，'四十八盘'指莫干山弯曲的盘山公路。诗中记录了从莫干山返回杭州的行程，展现了祖国山河的壮丽和建设发展的速度。",
+                thought: "这首七绝以纪行手法描绘游山归程。'翻身复进七人房'写实乘车情景，亲切有趣，'回首峰峦入莽苍'回望莫干山色，意境苍茫。'四十八盘才走过，风驰又已到钱塘'以夸张手法表现行车之速，既赞美了建设成就，也体现了诗人豪迈的情怀和对新中国发展的喜悦。"
+            },
+            {
+                id: 38,
+                title: "七绝·五云山",
+                year: 1955,
+                period: "建国后时期",
+                content: "五云山上五云飞，远接群峰近拂堤。\n若问杭州何处好，此中听得野莺啼。",
+                background: "1955年，毛泽东在杭州期间登五云山。五云山在杭州西湖西南，相传因有五色云彩盘旋其上而得名。山上古木参天，景色宜人。毛泽东登临此山，听野莺啼鸣，写下了这首七绝，赞美杭州山水之美，抒发了对祖国大好河山的热爱之情。",
+                thought: "这首七绝以清新笔调描绘五云山景。'五云山上五云飞，远接群峰近拂堤'以云为线索，将远近景色连为一体，意境开阔。'若问杭州何处好，此中听得野莺啼'以设问作答，不直接写景，而以莺啼暗示山中之幽美，含蓄有致。全诗格调明快，体现了诗人对自然美景的欣赏和对生活的热爱。"
+            },
+            {
+                id: 39,
+                title: "水调歌头·游泳",
+                year: 1956,
+                period: "建国后时期",
+                content: "才饮长沙水，又食武昌鱼。\n万里长江横渡，极目楚天舒。\n不管风吹浪打，胜似闲庭信步，今日得宽馀。\n子在川上曰：逝者如斯夫！\n\n风樯动，龟蛇静，起宏图。\n一桥飞架南北，天堑变通途。\n更立西江石壁，截断巫山云雨，高峡出平湖。\n神女应无恙，当惊世界殊。",
+                background: "1956年6月，毛泽东在武汉三次横渡长江。当时社会主义改造基本完成，武汉长江大桥正在建设中。毛泽东畅游长江后，写下了这首词，描绘了社会主义建设的宏伟蓝图，展现了革命领袖的壮志豪情。",
+                thought: "这首词以游泳为题材，抒发了诗人的豪情壮志。'万里长江横渡，极目楚天舒'展现了畅游长江的壮阔场景，'不管风吹浪打，胜似闲庭信步'表现了从容不迫的革命气度。'一桥飞架南北，天堑变通途'描绘了社会主义建设的成就，'神女应无恙，当惊世界殊'以浪漫的想象歌颂新中国的巨大变化。"
+            },
+            {
+                id: 40,
+                title: "蝶恋花·答李淑一",
+                year: 1957,
+                period: "建国后时期",
+                content: "我失骄杨君失柳，杨柳轻飏直上重霄九。\n问讯吴刚何所有，吴刚捧出桂花酒。\n\n寂寞嫦娥舒广袖，万里长空且为忠魂舞。\n忽报人间曾伏虎，泪飞顿作倾盆雨。",
+                background: "1957年5月，毛泽东收到李淑一的来信，李淑一是毛泽东夫人杨开慧的好友，她的丈夫柳直荀也是革命烈士。李淑一写信请求毛泽东为杨开慧写一首词。毛泽东写下了这首词，悼念杨开慧和柳直荀两位革命烈士，表达了对革命先烈的深切怀念。",
+                thought: "这首词以浪漫主义手法悼念革命烈士。'我失骄杨君失柳'以杨柳双关，巧妙地表达了失去亲人的悲痛。'杨柳轻飏直上重霄九'以神话想象烈士英魂升天，'吴刚捧出桂花酒'、'寂寞嫦娥舒广袖'描绘了天界对烈士的欢迎。'忽报人间曾伏虎，泪飞顿作倾盆雨'表达了革命胜利告慰英灵的深情。"
+            },
+            {
+                id: 41,
+                title: "七绝·观潮",
+                year: 1957,
+                period: "建国后时期",
+                content: "千里波涛滚滚来，雪花飞向钓鱼台。\n人山纷赞阵容阔，铁马从容杀敌回。",
+                background: "1957年9月，毛泽东在杭州海宁盐官镇观钱塘江大潮。钱塘江潮是世界著名的涌潮现象，气势磅礴。毛泽东面对汹涌的潮水，联想军事征战，写下这首七绝。当时社会主义建设如火如荼，国家面貌日新月异，诗人以潮喻势，抒发豪情。",
+                thought: "这首七绝以观潮为题，借景抒怀。'千里波涛滚滚来，雪花飞向钓鱼台'描绘钱塘潮的磅礴气势，'雪花'喻浪花，形象生动。'人山纷赞阵容阔'写观潮人之多和潮势之壮，'铁马从容杀敌回'以铁骑征战比喻潮水汹涌，将自然景观与军事意象结合，气势豪迈，意境壮阔。"
+            },
+            {
+                id: 42,
+                title: "七绝·刘蒉",
+                year: 1958,
+                period: "建国后时期",
+                content: "千载长天起大云，中唐俊伟有刘蒉。\n孤鸿铩羽悲鸣镝，万马齐喑叫一声。",
+                background: "1958年，毛泽东读《旧唐书·刘蒉传》有感而作。刘蒉是中唐时期进士，在宦官专权的时代，他冒死对策，直言宦官之祸，却遭贬谪。毛泽东以刘蒉自况，借古喻今，赞颂敢于直言、反对黑暗势力的精神。诗中体现了毛泽东对历史人物的评价和对现实的思考。",
+                thought: "这首七绝借咏史抒怀。'千载长天起大云，中唐俊伟有刘蒉'赞刘蒉的非凡气概，'孤鸿铩羽悲鸣镝'喻其虽遭打击仍坚守气节。'万马齐喑叫一声'是全诗核心，借龚自珍'万马齐喑'之意，赞刘蒉在沉寂中敢于发声的精神。毛泽东以此赞颂反抗黑暗、敢于斗争的品格，寓意深远。"
+            },
+            {
+                id: 43,
+                title: "七绝·仿陆游诗",
+                year: 1958,
+                period: "建国后时期",
+                content: "人类今娴上太空，但悲不见五洲同。\n愚公尽扫饕蚊日，公祭无忘告马翁。",
+                background: "1958年，毛泽东读陆游《示儿》诗，仿其意而反用之，写下这首七绝。陆游原诗'王师北定中原日，家祭无忘告乃翁'表达的是收复失地的遗愿。毛泽东将之升华为全世界共产主义事业的理想，'马翁'指马克思，表达了对世界革命的期盼和对共产主义理想的坚定信念。",
+                thought: "这首七绝仿陆游诗而反其意。'人类今娴上太空'展现时代进步，'但悲不见五洲同'表达对世界尚未实现共产主义的遗憾。'愚公尽扫饕蚊日'以愚公喻革命人民，以饕蚊喻剥削阶级，预示革命必胜。'公祭无忘告马翁'化用陆游句，将家祭升华为公祭，将'乃翁'升华为马克思，境界宏大。"
+            },
+            {
+                id: 44,
+                title: "七律二首·送瘟神",
+                year: 1958,
+                period: "建国后时期",
+                content: "读六月三十日人民日报，余江县消灭了血吸虫。浮想联翩，夜不能寐。微风拂晓，旭日临窗，遥望南天，欣然命笔。\n\n绿水青山枉自多，华佗无奈小虫何！\n千村薜荔人遗矢，万户萧疏鬼唱歌。\n坐地日行八万里，巡天遥看一千河。\n牛郎欲问瘟神事，一样悲欢逐逝波。",
+                background: "1958年6月30日，《人民日报》报道江西余江县消灭血吸虫病的消息。血吸虫病曾肆虐南方各省，'千村薜荔人遗矢，万户萧疏鬼唱歌'是旧中国疫区的真实写照。毛泽东读报后浮想联翩，夜不能寐，欣然命笔，写下两首七律，此为其一，回顾旧社会瘟神横行的惨状。",
+                thought: "这首诗以沉重的笔调回顾旧中国血吸虫病的惨状。'绿水青山枉自多，华佗无奈小虫何'感叹空有好山水却无法战胜瘟疫，'千村薜荔人遗矢，万户萧疏鬼唱歌'触目惊心，描绘疫区的凄凉。'坐地日行八万里，巡天遥看一千河'以浪漫想象反衬人间苦难，'一样悲欢逐逝波'寄托对旧时代的感慨。"
+            },
+            {
+                id: 45,
+                title: "七律·送瘟神其二",
+                year: 1958,
+                period: "建国后时期",
+                content: "春风杨柳万千条，六亿神州尽舜尧。\n红雨随心翻作浪，青山着意化为桥。\n天连五岭银锄落，地动三河铁臂摇。\n借问瘟君欲何往，纸船明烛照天烧。",
+                background: "这是《七律二首·送瘟神》的第二首。在第一首回顾旧社会瘟疫惨状之后，这首描写新中国消灭血吸虫病的伟大成就。当时全国掀起除害灭病的爱国卫生运动，人民群众以主人翁姿态改造山河，疫病被消灭。毛泽东以欢快笔调歌颂新时代、新气象。",
+                thought: "这首诗以欢快笔调歌颂新中国消灭瘟疫的伟大成就。'春风杨柳万千条，六亿神州尽舜尧'赞美人民当家作主的时代，'红雨随心翻作浪，青山着意化为桥'展现人定胜天的力量。'天连五岭银锄落，地动三河铁臂摇'描绘人民改造山河的壮举，'纸船明烛照天烧'以民间送瘟神习俗喻瘟疫被消灭，欢欣鼓舞。"
+            },
+            {
+                id: 46,
+                title: "七绝·改梅白诗",
+                year: 1958,
+                period: "建国后时期",
+                content: "烧饼碎齑有至味，黄州萝卜胜当归。\n自古名人一壶酒，不饮何待至白头。",
+                background: "1958年，毛泽东在湖北视察期间，省委秘书长梅白呈上一首诗，毛泽东读后觉得有趣，亲笔改写数句，形成此诗。诗中借用日常饮食之物，以诙谐笔调表达生活哲理。这体现了毛泽东关心群众生活、平易近人的作风，也展现了他深厚的文学修养和幽默情趣。",
+                thought: "这首七绝以生活小事入诗，富有哲理。'烧饼碎齑有至味，黄州萝卜胜当归'以粗茶淡饭比美酒佳肴，体现安贫乐道的精神。'自古名人一壶酒，不饮何待至白头'化用古诗意境，劝人及时把握人生。全诗语言通俗，意趣盎然，体现了毛泽东在繁重国事之余的闲适心情和对生活的热爱。"
+            },
+            {
+                id: 47,
+                title: "七律·到韶山",
+                year: 1959,
+                period: "建国后时期",
+                content: "别梦依稀咒逝川，故园三十二年前。\n红旗卷起农奴戟，黑手高悬霸主鞭。\n为有牺牲多壮志，敢教日月换新天。\n喜看稻菽千重浪，遍地英雄下夕烟。",
+                background: "1959年6月，毛泽东回到阔别32年的故乡韶山。1927年毛泽东离开韶山领导革命，32年间，中国发生了翻天覆地的变化。回到故乡，毛泽东感慨万千，写下了这首诗。当时新中国已经成立10年，社会主义建设取得了巨大成就。",
+                thought: "这首诗回顾了32年的革命历程，歌颂了人民群众的英雄气概。'别梦依稀咒逝川，故园三十二年前'表达了对往事的回忆，'红旗卷起农奴戟，黑手高悬霸主鞭'描绘了阶级斗争的场景。'为有牺牲多壮志，敢教日月换新天'歌颂了革命烈士的牺牲精神，'喜看稻菽千重浪，遍地英雄下夕烟'描绘了新中国农业生产的繁荣景象。"
+            },
+            {
+                id: 48,
+                title: "七律·登庐山",
+                year: 1959,
+                period: "建国后时期",
+                content: "一山飞峙大江边，跃上葱茏四百旋。\n冷眼向洋看世界，热风吹雨洒江天。\n云横九派浮黄鹤，浪下三吴起白烟。\n陶令不知何处去，桃花源里可耕田？",
+                background: "1959年7月1日，毛泽东登庐山，写下这首七律。当时中共中央在庐山召开会议，国内外形势复杂。毛泽东登高远望，借庐山之景抒发对国际形势的看法和对国内建设的思考。诗中'陶令'指陶渊明，借桃花源典故寄寓对理想社会的思考，体现了诗人的浪漫情怀。",
+                thought: "这首七律以登庐山为题，抒发豪情与思考。'一山飞峙大江边，跃上葱茏四百旋'描绘庐山雄姿，'冷眼向洋看世界'以冷峻目光审视国际风云，'热风吹雨洒江天'则展现对国内建设的热情。'云横九派浮黄鹤，浪下三吴起白烟'意境壮阔，'陶令不知何处去，桃花源里可耕田'借古抒怀，寄寓理想。"
+            },
+            {
+                id: 49,
+                title: "五律·三上北高峰",
+                year: 1959,
+                period: "建国后时期",
+                content: "三上北高峰，杭州一望空。\n飞凤亭边树，桃花岭上风。\n热来寻扇子，冷去对美人。\n一片飘飘下，欢迎有晚鹰。",
+                background: "1959年，毛泽东再次登临杭州北高峰，写下这首五律。这是他多次攀登北高峰的又一次记录。杭州是毛泽东经常视察工作之地，北高峰为其常登之山。诗中融入飞凤亭、桃花岭、扇子岭、美人峰等杭州地名，展现了诗人对杭州山水的深厚感情，也体现了工作之余的闲适心情。",
+                thought: "这首五律以登高为题，融情于景。'三上北高峰，杭州一望空'展现登高远眺的开阔意境，'飞凤亭边树，桃花岭上风'巧嵌地名，自然成趣。'热来寻扇子，冷去对美人'继续嵌入扇子岭、美人峰，诙谐风趣，体现诗人的幽默。'一片飘飘下，欢迎有晚鹰'以鹰自况，意境悠远，展现诗人的胸襟和情怀。"
+            },
+            {
+                id: 50,
+                title: "七绝·为女民兵题照",
+                year: 1961,
+                period: "建国后时期",
+                content: "飒爽英姿五尺枪，曙光初照演兵场。\n中华儿女多奇志，不爱红装爱武装。",
+                background: "1961年2月，毛泽东看到一张女民兵参加军事训练的照片，欣然题写这首七绝。当时国际形势紧张，备战成为重要任务，全民皆兵，民兵组织蓬勃发展。女民兵飒爽英姿的形象激发了诗人的豪情。这首诗很快传遍全国，'不爱红装爱武装'成为时代的强音。",
+                thought: "这首七绝以赞美女民兵为主题。'飒爽英姿五尺枪，曙光初照演兵场'描绘女民兵操练的英姿，朝气蓬勃。'中华儿女多奇志'高度评价新中国青年的志向，'不爱红装爱武装'以对比手法展现新时代女性的精神风貌，打破传统对女性的审美定式，歌颂了妇女解放和全民皆兵的时代精神。"
+            },
+            {
+                id: 51,
+                title: "七律·答友人",
+                year: 1961,
+                period: "建国后时期",
+                content: "九嶷山上白云飞，帝子乘风下翠微。\n斑竹一枝千滴泪，红霞万朵百重衣。\n洞庭波涌连天雪，长岛人歌动地诗。\n我欲因之梦寥廓，芙蓉国里尽朝晖。",
+                background: "1961年，毛泽东收到湖南友人乐天宇、周世钊等送来的斑竹等礼物，写此诗作答。诗中以湖南风物为题材，融入娥皇女英的神话传说，抒发对故乡的思念和对新中国的歌颂。当时正值三年困难时期，但毛泽东以浪漫主义笔调，展现了对未来的信心和乐观精神。",
+                thought: "这首七律以浪漫主义手法歌颂故乡和新中国。'九嶷山上白云飞，帝子乘风下翠微'化用神话，意境飘渺，'斑竹一枝千滴泪'既写神话又寄现实感慨，'红霞万朵百重衣'色彩绚丽。'洞庭波涌连天雪，长岛人歌动地诗'展现湖南的壮美，'芙蓉国里尽朝晖'寄寓对故乡和祖国光明未来的美好祝愿。"
+            },
+            {
+                id: 52,
+                title: "七绝·为李进同志题所摄庐山仙人洞照",
+                year: 1961,
+                period: "建国后时期",
+                content: "暮色苍茫看劲松，乱云飞渡仍从容。\n天生一个仙人洞，无限风光在险峰。",
+                background: "1961年9月9日，毛泽东为江青（化名李进）所摄庐山仙人洞照片题写此诗。当时中国面临国内外严峻形势：中苏关系破裂，国内经济困难。毛泽东借庐山劲松和仙人洞的险峻，抒发面对困难的从容和对革命事业的坚定。'险峰'喻革命道路的艰难，也喻马克思主义的高远境界。",
+                thought: "这首七绝以题照为题，借景抒怀。'暮色苍茫看劲松，乱云飞渡仍从容'以劲松自况，面对风云变幻保持镇定，体现革命者的坚定。'天生一个仙人洞，无限风光在险峰'揭示深刻哲理：无限风光在险峻之处，革命者要攀登高峰才能领略壮丽。全诗意境深远，气度从容，展现了诗人的战略定力和革命信念。"
+            },
+            {
+                id: 53,
+                title: "七律·和郭沫若同志",
+                year: 1961,
+                period: "建国后时期",
+                content: "一从大地起风雷，便有精生白骨堆。\n僧是愚氓犹可训，妖为鬼蜮必灾灾。\n金猴奋起千钧棒，玉宇澄清万里埃。\n今日欢呼孙大圣，只缘妖雾又重来。",
+                background: "1961年10月，郭沫若观看绍剧《孙悟空三打白骨精》后赋诗，将唐僧与妖精混为一谈，主张对二者都予以打击。毛泽东读后不同意郭沫若的看法，认为唐僧是受蒙蔽的中间派，可以教育，而白骨精才是真正的敌人。遂作此和诗，借《西游记》故事阐明分清敌我、团结中间力量的策略思想。",
+                thought: "这首七律借《西游记》故事阐述革命策略。'僧是愚氓犹可训，妖为鬼蜮必灾灾'区分两类矛盾，对中间派教育，对反动派斗争。'金猴奋起千钧棒，玉宇澄清万里埃'赞颂孙悟空的斗争精神，'今日欢呼孙大圣，只缘妖雾又重来'点明现实意义，呼唤革命精神应对新的挑战，体现了毛泽东的斗争哲学。"
+            },
+            {
+                id: 54,
+                title: "卜算子·咏梅",
+                year: 1961,
+                period: "建国后时期",
+                content: "读陆游咏梅词，反其意而用之。\n\n风雨送春归，飞雪迎春到。\n已是悬崖百丈冰，犹有花枝俏。\n\n俏也不争春，只把春来报。\n待到山花烂漫时，她在丛中笑。",
+                background: "1961年，中国正处于三年困难时期，同时又面临国际压力。毛泽东读了陆游的《卜算子·咏梅》，反其意而用之，写下了这首词。借梅花来表达共产党人在困难面前坚强不屈、乐观向上的革命精神，鼓励全国人民战胜困难。",
+                thought: "这首词以梅花为喻，歌颂了革命者的崇高品格。'已是悬崖百丈冰，犹有花枝俏'描绘了梅花在严寒中绽放的英姿，象征共产党人在困难面前的坚强。'俏也不争春，只把春来报'表现了梅花谦虚奉献的品格，'待到山花烂漫时，她在丛中笑'展现了革命者胸怀天下、与民同乐的境界，体现了共产主义的高尚情操。"
+            },
+            {
+                id: 55,
+                title: "七律·冬云",
+                year: 1962,
+                period: "建国后时期",
+                content: "雪压冬云白絮飞，万花纷谢一时稀。\n高天滚滚寒流急，大地微微暖气吹。\n独有英雄驱虎豹，更无豪杰怕熊罴。\n梅花欢喜漫天雪，冻死苍蝇未足奇。",
+                background: "1962年冬，中国面临国内外严峻形势。国际上中苏关系恶化，国内经济困难尚未完全克服。毛泽东写下了这首诗，借冬景抒发革命情怀，表达面对困难的坚定信念和斗争精神。这首诗体现了毛泽东在困难时期的革命乐观主义精神。",
+                thought: "这首诗以冬景为喻，表现了革命者的英雄气概。'雪压冬云白絮飞，万花纷谢一时稀'描绘了严冬的景象，象征当时的困难局面。'高天滚滚寒流急，大地微微暖气吹'暗示困难中孕育着希望。'独有英雄驱虎豹，更无豪杰怕熊罴'歌颂了革命者的英雄气概，'梅花欢喜漫天雪，冻死苍蝇未足奇'以对比手法表现了革命者与怯懦者的不同。"
+            },
+            {
+                id: 56,
+                title: "满江红·和郭沫若同志",
+                year: 1963,
+                period: "建国后时期",
+                content: "小小寰球，有几个苍蝇碰壁。\n嗡嗡叫，几声凄厉，几声抽泣。\n蚂蚁缘槐夸大国，蚍蜉撼树谈何易。\n正西风落叶下长安，飞鸣镝。\n\n多少事，从来急；天地转，光阴迫。\n一万年太久，只争朝夕。\n四海翻腾云水怒，五洲震荡风雷激。\n要扫除一切害人虫，全无敌。",
+                background: "1963年1月，郭沫若填《满江红》词歌颂毛泽东，毛泽东读后作此和词。当时中苏论战激烈，国际共产主义运动出现分歧。毛泽东以磅礴气势写下这首词，将反对派比作苍蝇蚂蚁，表达革命者大无畏的精神。'一万年太久，只争朝夕'成为激励全国人民奋发图强的名言。",
+                thought: "这首词以磅礴气势展现革命豪情。'小小寰球，有几个苍蝇碰壁'将地球缩小、将敌人渺小化，气魄宏大。'蚂蚁缘槐夸大国，蚍蜉撼树谈何易'讽刺反动势力的不自量力。'一万年太久，只争朝夕'表达了紧迫感和奋斗精神。'四海翻腾云水怒，五洲震荡风雷激'描绘世界革命形势，'要扫除一切害人虫，全无敌'气吞山河。"
+            },
+            {
+                id: 57,
+                title: "杂言诗·八连颂",
+                year: 1963,
+                period: "建国后时期",
+                content: "好八连，天下传。为什么？意志坚。为人民，几十年。拒腐蚀，永不沾。因此才，天下传。\n八连好，八连强。八连作风硬邦邦。不怕压，不怕迫。不怕刀，不怕戟。不怕鬼，不怕魅。不怕帝，不怕贼。奇儿女，如松柏。上参天，傲霜雪。\n纪律好，如坚壁。军事好，如霹雳。政治好，称第一。思想好，能分析。分析好，大有益。益在哪？团结力。军民团结如一人，试看天下谁能敌。",
+                background: "1963年4月25日，国防部授予上海警备区某部八连'南京路上好八连'称号。该连自1949年进驻上海南京路，14年保持艰苦奋斗优良作风，'拒腐蚀，永不沾'。毛泽东欣然作此杂言诗予以赞颂，号召全军全国学习好八连的精神。这是毛泽东诗词中罕见的杂言体，借鉴了民歌风格。",
+                thought: "这首杂言诗以民歌体赞颂好八连精神。'好八连，天下传'开门见山，'拒腐蚀，永不沾'概括其核心精神。'不怕压，不怕迫'等排比展现革命战士的硬骨头，'奇儿女，如松柏'以松柏喻其坚贞。'军民团结如一人，试看天下谁能敌'升华主题，强调军民团结的伟大力量，体现了人民战争的思想。"
+            },
+            {
+                id: 58,
+                title: "七律·吊罗荣桓同志",
+                year: 1963,
+                period: "建国后时期",
+                content: "记得当年草上飞，红军队里每相违。\n长征不是难堪日，战锦方为大问题。\n斥鷃每闻欺大鸟，昆鸡长笑老鹰非。\n君今不幸离人世，国有疑难可问谁？",
+                background: "1963年12月16日，罗荣桓元帅在北京逝世。罗荣桓是毛泽东的湖南老乡，秋收起义后随毛泽东上井冈山，是党内最早支持毛泽东的领导人之一，一生忠于革命。毛泽东闻讯悲痛，写下这首七律悼念。这是毛泽东诗词中唯一的悼念元帅之作，情真意切，感人至深。",
+                thought: "这首七律以沉痛笔调悼念革命战友。'记得当年草上飞，红军队里每相违'回忆革命战争年代的并肩战斗，'长征不是难堪日，战锦方为大问题'回顾关键历史时刻。'斥鷃每闻欺大鸟，昆鸡长笑老鹰非'以寓言讽刺小人，为罗荣桓鸣不平。'国有疑难可问谁'痛切表达失去挚友的悲痛，情真意切。"
+            },
+            {
+                id: 59,
+                title: "贺新郎·读史",
+                year: 1964,
+                period: "建国后时期",
+                content: "人猿相揖别。\n只几个石头磨过，小儿时节。\n铜铁炉中翻火焰，为问何时猜得？\n不过几千寒热。\n人世难逢开口笑，上疆场彼此弯弓月。\n流遍了，郊原血。\n\n一篇读罢头飞雪，但记得斑斑点点，几行陈迹。\n五帝三皇神圣事，骗了无涯过客。\n有多少风流人物？\n盗跖庄蹻流誉后，更陈王奋起挥黄钺。\n歌未竟，东方白。",
+                background: "1964年春，毛泽东写下这首词。这是一首以人类社会发展史为题材的宏大作品，从原始社会写到阶级社会，纵览几千年历史。毛泽东以唯物史观审视历史，质疑帝王将相的正统史观，赞美农民起义领袖。词中体现毛泽东深厚的史学功底和鲜明的阶级立场，是诗词与史论结合的典范。",
+                thought: "这首词以读史为题，纵论人类历史。'人猿相揖别。只几个石头磨过，小儿时节'概括原始社会，'铜铁炉中翻火焰'写阶级社会。'人世难逢开口笑，上疆场彼此弯弓月'揭示阶级斗争的残酷。'五帝三皇神圣事，骗了无涯过客'否定帝王史观，'盗跖庄蹻流誉后，更陈王奋起挥黄钺'赞颂农民起义，'歌未竟，东方白'寄寓革命理想。"
+            },
+            {
+                id: 60,
+                title: "念奴娇·井冈山",
+                year: 1965,
+                period: "建国后时期",
+                content: "参天万木，千百里，飞上南天奇岳。\n故地重来何所见，多了楼台亭阁。\n五井碑前，黄洋界上，车子飞如跃。\n江山如画，古代曾云海绿。\n\n弹指三十八年，人间变了，似天渊翻覆。\n犹记当时烽火里，九死一生如昨。\n独有豪情，天际悬明月，风雷磅礴。\n一声鸡唱，万怪烟消云落。",
+                background: "1965年5月，毛泽东重上井冈山，距1927年上井冈山已38年。重临故地，毛泽东感慨万千。当年浴血奋战的穷山沟，如今面貌一新。词中回顾革命历程，赞颂井冈山精神。此次重上井冈山，毛泽东还写下《水调歌头·重上井冈山》，两词相互呼应，体现诗人对革命圣地的深情。",
+                thought: "这首词以重上井冈山为题，抚今追昔。'参天万木，千百里，飞上南天奇岳'描绘井冈山的雄伟，'故地重来何所见，多了楼台亭阁'感叹建设成就。'弹指三十八年，人间变了，似天渊翻覆'概括沧桑巨变。'犹记当时烽火里，九死一生如昨'回忆革命艰辛。'一声鸡唱，万怪烟消云落'宣告革命胜利，豪情万丈。"
+            },
+            {
+                id: 61,
+                title: "水调歌头·重上井冈山",
+                year: 1965,
+                period: "建国后时期",
+                content: "久有凌云志，重上井冈山。\n千里来寻故地，旧貌变新颜。\n到处莺歌燕舞，更有潺潺流水，高路入云端。\n过了黄洋界，险处不须看。\n\n风雷动，旌旗奋，是人寰。\n三十八年过去，弹指一挥间。\n可上九天揽月，可下五洋捉鳖，谈笑凯歌还。\n世上无难事，只要肯登攀。",
+                background: "1965年5月，毛泽东重上井冈山。这是他38年后重回革命摇篮。看到井冈山的变化，毛泽东豪情满怀，写下这首词。词中回顾革命历程，歌颂建设成就，展望未来。'可上九天揽月，可下五洋捉鳖'表达了征服自然的壮志，'世上无难事，只要肯登攀'成为激励全国人民的豪言壮语。",
+                thought: "这首词以重上井冈山为题，抒发豪情壮志。'久有凌云志，重上井冈山'开篇即显气魄，'到处莺歌燕舞，更有潺潺流水，高路入云端'描绘井冈山的新貌。'三十八年过去，弹指一挥间'感叹时光飞逝。'可上九天揽月，可下五洋捉鳖'展现征服天地的壮志，'世上无难事，只要肯登攀'揭示深刻哲理，激励人心。"
+            },
+            {
+                id: 62,
+                title: "五律·西行",
+                year: 1965,
+                period: "建国后时期",
+                content: "万里西行急，乘风御冷云。\n不因鹏翼展，哪得鸟途通。\n海酿千钟酒，山栽万仞葱。\n风雷驱大地，是处有亲朋。",
+                background: "1965年，毛泽东乘飞机西行，俯瞰祖国大地，写下这首五律。诗中描绘了从空中俯瞰大地的壮丽景象，'鹏翼'喻飞机，体现了现代交通对时空的改变。当时中国与亚非拉各国友好往来日益增多，'是处有亲朋'寄寓了对国际友谊的赞颂，展现了诗人的国际视野。",
+                thought: "这首五律以空中俯瞰为视角，意境开阔。'万里西行急，乘风御冷云'描写飞行情景，'不因鹏翼展，哪得鸟途通'赞现代交通之便。'海酿千钟酒，山栽万仞葱'以夸张想象将山海化为美酒青葱，气势豪迈。'风雷驱大地，是处有亲朋'将个人行旅与时代风云相连，表达了对国际友谊的赞颂，境界宏大。"
+            },
+            {
+                id: 63,
+                title: "念奴娇·鸟儿问答",
+                year: 1965,
+                period: "建国后时期",
+                content: "鲲鹏展翅，九万里，翻动扶摇羊角。\n背负青天朝下看，都是人间城郭。\n炮火连天，弹痕遍地，吓倒蓬间雀。\n怎么得了，哎呀我要飞跃。\n\n借问君去何方，雀儿答道：有仙山琼阁。\n不见前年秋月朗，订了三家条约。\n还有吃的，土豆烧熟了，再加牛肉。\n不须放屁！试看天地翻覆。",
+                background: "1965年秋，毛泽东作此词。当时中苏论战激烈，赫鲁晓夫鼓吹'三和路线'，与美英签订部分核禁试条约，被中国批评为修正主义。词以《庄子·逍遥游》中鲲鹏与斥鷃的寓言为蓝本，将革命者比作鲲鹏，将修正主义者比作蓬间雀，讽刺其怯懦和虚伪，展现了毛泽东的战斗风格。",
+                thought: "这首词以寓言形式讽刺修正主义。'鲲鹏展翅，九万里'喻革命者的宏大格局，'炮火连天，弹痕遍地，吓倒蓬间雀'讽刺修正主义者的怯懦。'借问君去何方，雀儿答道：有仙山琼阁'揭露其幻想。'土豆烧熟了，再加牛肉'讽刺赫鲁晓夫的'土豆烧牛肉共产主义'。'不须放屁！试看天地翻覆'以粗犷语言表达蔑视，战斗性强。"
+            },
+            {
+                id: 64,
+                title: "七律·洪都",
+                year: 1965,
+                period: "建国后时期",
+                content: "到得洪都又一年，祖生击楫至今传。\n闻鸡久听南天雨，立马曾挥北地鞭。\n鬓雪飞来成废料，彩云长在有新天。\n年年后浪推前浪，江草江花处处鲜。",
+                background: "1965年12月，毛泽东到南昌视察。南昌是洪都旧地，也是八一起义的发生地。毛泽东借祖逖击楫中流的典故，回忆革命历程，感慨岁月流逝。诗中'闻鸡起舞'、'击楫中流'等典故，体现革命者的奋斗精神。'后浪推前浪'寄寓对革命事业后继有人的期望。",
+                thought: "这首七律以洪都为题，借古抒怀。'到得洪都又一年，祖生击楫至今传'借祖逖典故抒发壮志，'闻鸡久听南天雨，立马曾挥北地鞭'概括革命战争历程。'鬓雪飞来成废料，彩云长在有新天'感叹年华老去而事业常新。'年年后浪推前浪，江草江花处处鲜'以自然规律喻革命事业后继有人，乐观豁达。"
+            },
+            {
+                id: 65,
+                title: "七绝·炮打司令部",
+                year: 1966,
+                period: "建国后时期",
+                content: "人民胜利今何在？满路新贵满路碍。\n官贪兵惰民愁苦，腥风血雨又重来。",
+                background: "1966年8月，毛泽东写下《炮打司令部——我的一张大字报》，标志文化大革命全面开始。毛泽东认为党内出现了走资本主义道路的当权派，担心革命成果被篡夺。这首七绝反映了毛泽东对当时党内状况的判断和对革命的忧虑，体现了他对无产阶级专政下继续革命的思考。",
+                thought: "这首七绝反映了毛泽东晚年的政治思考。'人民胜利今何在？满路新贵满路碍'表达对革命成果可能得而复失的忧虑，'官贪兵惰民愁苦'批评官僚主义和脱离群众的倾向。'腥风血雨又重来'暗示阶级斗争的严峻性。全诗语言直白，情感激烈，体现了毛泽东晚年对革命前途的深切关怀和继续革命的决心。"
+            },
+            {
+                id: 66,
+                title: "七律·读《封建论》呈郭老",
+                year: 1973,
+                period: "建国后时期",
+                content: "劝君少骂秦始皇，焚坑事业要商量。\n祖龙魂死业犹在，孔学名高实秕糠。\n百代都行秦政法，十批不是好文章。\n熟读唐人封建论，莫从子厚返文王。",
+                background: "1973年8月，毛泽东写此诗给郭沫若。当时全国开展'批林批孔'运动，毛泽东肯定秦始皇的历史功绩，批评郭沫若《十批判书》中尊儒反法的观点。诗中涉及对秦始皇、孔学、柳宗元《封建论》的评价，体现了毛泽东以唯物史观审视历史、为现实政治服务的思考。",
+                thought: "这首七律以咏史为题，阐述政治观点。'劝君少骂秦始皇，焚坑事业要商量'主张重新评价秦始皇，'祖龙魂死业犹在'肯定秦朝制度的历史影响。'孔学名高实秕糠'批判儒学。'百代都行秦政法'肯定郡县制。'熟读唐人封建论，莫从子厚返文王'借柳宗元之论反对分封制，体现中央集权思想，服务于现实政治。"
+            },
+            {
+                id: 67,
+                title: "诉衷情·赠人",
+                year: 1974,
+                period: "建国后时期",
+                content: "父母忠贞为国酬，何曾怕断头。\n如今天下红遍，江山靠谁守？\n\n业未就，身躯倦，鬓已秋。\n你我之辈，忍将夙愿，付与东流？",
+                background: "1974年，毛泽东晚年写下这首词。当时毛泽东已81岁高龄，身体衰老，而文化大革命尚未结束，革命事业未竟。词中流露出对革命前途的忧虑和对后继者的期望。'父母忠贞为国酬'指老一辈革命家的奋斗，'江山靠谁守'表达对未来的关切，体现了革命领袖晚年的深沉思考。",
+                thought: "这首词以质朴语言抒发晚年情怀。'父母忠贞为国酬，何曾怕断头'回顾老一辈革命家的牺牲精神，'如今天下红遍，江山靠谁守'表达对革命成果能否守住的忧虑。'业未就，身躯倦，鬓已秋'感叹事业未成而人已衰老，'忍将夙愿，付与东流'以反问表达不甘，情真意切，体现了革命家的责任感与忧患意识。"
+            }
+        ];
+
+        let currentTab = 'home';
+        let currentSortOrder = 'asc';
+        let currentPeriod = '';
+        let currentPoem = null;
+
+        const navTitles = {
+            home: '毛泽东诗词',
+            poems: '诗词',
+            category: '分类',
+            favorites: '收藏',
+            profile: '我的'
+        };
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('navTitle').textContent = navTitles[tab];
+
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.tab === tab);
+            });
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + tab).classList.add('active');
+
+            if (tab === 'poems') {
+                renderPoemsList();
+            } else if (tab === 'category') {
+                renderCategoryPage();
+            } else if (tab === 'home') {
+                renderRecommend();
+            }
+        }
+
+        function filterByPeriod(el) {
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            el.classList.add('active');
+            currentPeriod = el.dataset.period;
+            renderPoemsList();
+        }
+
+        function toggleSort() {
+            currentSortOrder = currentSortOrder === 'asc' ? 'desc' : 'asc';
+            document.getElementById('sortIcon').textContent = currentSortOrder === 'asc' ? '↑' : '↓';
+            renderPoemsList();
+        }
+
+        function getFilteredPoems() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            let filtered = poems.filter(poem => {
+                const matchSearch = !searchTerm ||
+                    poem.title.toLowerCase().includes(searchTerm) ||
+                    poem.content.toLowerCase().includes(searchTerm);
+                const matchPeriod = !currentPeriod || poem.period === currentPeriod;
+                return matchSearch && matchPeriod;
+            });
+
+            filtered.sort((a, b) => {
+                return currentSortOrder === 'asc' ? a.year - b.year : b.year - a.year;
+            });
+
+            return filtered;
+        }
+
+        function createPoemItem(poem, index) {
+            const preview = poem.content.split('\n')[0].substring(0, 30) + '...';
+            return `
+                <div class="poem-item animate-item" style="animation-delay: ${index * 0.03}s" onclick="openSheet(${poem.id})">
+                    <div class="poem-item-header">
+                        <div class="poem-item-title">${poem.title}</div>
+                        <div class="poem-item-year">${poem.year}</div>
+                    </div>
+                    <span class="poem-item-period">${poem.period}</span>
+                    <div class="poem-item-preview">${preview}</div>
+                </div>
+            `;
+        }
+
+        function renderPoemsList() {
+            const filtered = getFilteredPoems();
+            const list = document.getElementById('poemsList');
+            const empty = document.getElementById('emptyState');
+
+            if (filtered.length === 0) {
+                list.innerHTML = '';
+                empty.style.display = 'flex';
+            } else {
+                empty.style.display = 'none';
+                list.innerHTML = filtered.map((poem, i) => createPoemItem(poem, i)).join('');
+            }
+        }
+
+        function renderRecommend() {
+            const shuffled = [...poems].sort(() => Math.random() - 0.5);
+            const recommend = shuffled.slice(0, 3);
+            const list = document.getElementById('recommendList');
+            list.innerHTML = recommend.map((poem, i) => `
+                <div class="recommend-card animate-item" style="animation-delay: ${i * 0.1}s; margin-bottom: 12px;" onclick="openSheet(${poem.id})">
+                    <div class="recommend-title">${poem.title}</div>
+                    <div class="recommend-meta">
+                        <span class="recommend-tag gold">${poem.year}年</span>
+                        <span class="recommend-tag">${poem.period}</span>
+                    </div>
+                    <div class="recommend-preview">${poem.content.split('\n')[0]}...</div>
+                </div>
+            `).join('');
+        }
+
+        function renderCategoryPage() {
+            const periods = ['青年时期', '革命战争时期', '建国后时期'];
+            const periodIcons = {
+                '青年时期': '📚',
+                '革命战争时期': '⚔️',
+                '建国后时期': '🏛️'
+            };
+            const container = document.getElementById('categoryList');
+            let html = '';
+
+            periods.forEach(period => {
+                const periodPoems = poems.filter(p => p.period === period).sort((a, b) => a.year - b.year);
+                html += `
+                    <div class="period-group animate-item">
+                        <div class="period-header">
+                            <div class="period-icon">${periodIcons[period]}</div>
+                            <div>
+                                <div class="period-name">${period}</div>
+                                <div class="period-count">${periodPoems.length}首</div>
+                            </div>
+                        </div>
+                        <div class="period-poems">
+                            ${periodPoems.map((poem, i) => createPoemItem(poem, i)).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function openSheet(id) {
+            const poem = poems.find(p => p.id === id);
+            if (!poem) return;
+            currentPoem = poem;
+
+            document.getElementById('sheetTitle').textContent = poem.title;
+            document.getElementById('sheetBody').innerHTML = `
+                <div class="detail-meta">
+                    <span class="detail-tag gold">📅 ${poem.year}年</span>
+                    <span class="detail-tag">🏛️ ${poem.period}</span>
+                </div>
+                <div class="detail-content">${poem.content}</div>
+                <div class="collapse-section open">
+                    <div class="collapse-header" onclick="toggleCollapse(this)">
+                        <div class="collapse-title">📜 创作背景</div>
+                        <div class="collapse-icon">▼</div>
+                    </div>
+                    <div class="collapse-body">
+                        <div class="collapse-content">${poem.background}</div>
+                    </div>
+                </div>
+                <div class="collapse-section">
+                    <div class="collapse-header" onclick="toggleCollapse(this)">
+                        <div class="collapse-title">💡 思想内涵</div>
+                        <div class="collapse-icon">▼</div>
+                    </div>
+                    <div class="collapse-body">
+                        <div class="collapse-content">${poem.thought}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('sheetOverlay').classList.add('active');
+            document.getElementById('sheet').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSheet() {
+            document.getElementById('sheetOverlay').classList.remove('active');
+            document.getElementById('sheet').classList.remove('active');
+            document.body.style.overflow = '';
+            currentPoem = null;
+        }
+
+        function toggleCollapse(header) {
+            const section = header.parentElement;
+            section.classList.toggle('open');
+        }
+
+        function init() {
+            document.getElementById('statTotal').textContent = poems.length;
+            document.getElementById('profileTotal').textContent = poems.length;
+
+            renderRecommend();
+
+            document.getElementById('searchInput').addEventListener('input', renderPoemsList);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && document.getElementById('sheet').classList.contains('active')) {
+                    closeSheet();
+                }
+            });
+
+            let touchStartY = 0;
+            const sheet = document.getElementById('sheet');
+            sheet.addEventListener('touchstart', (e) => {
+                touchStartY = e.touches[0].clientY;
+            });
+            sheet.addEventListener('touchmove', (e) => {
+                const touchY = e.touches[0].clientY;
+                const diff = touchY - touchStartY;
+                if (diff > 100 && document.querySelector('.sheet-body').scrollTop === 0) {
+                    closeSheet();
+                }
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
