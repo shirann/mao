@@ -881,6 +881,27 @@
             padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
         }
 
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
         .detail-meta {
             display: flex;
             gap: 10px;
@@ -936,6 +957,40 @@
             bottom: 10px;
             right: 16px;
             transform: rotate(180deg);
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: white;
+            color: var(--color-red);
+            font-family: var(--font-title);
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            border: 1px solid rgba(192, 57, 43, 0.2);
+        }
+
+        .action-btn:active {
+            transform: scale(0.96);
+            background: rgba(192, 57, 43, 0.05);
+        }
+
+        .action-icon {
+            font-size: 18px;
         }
 
         .collapse-section {
@@ -1171,6 +1226,11 @@
                         <div class="menu-text">我的收藏</div>
                         <div class="menu-arrow">›</div>
                     </div>
+                    <div class="menu-item" onclick="downloadAllPoems()">
+                        <div class="menu-icon">📥</div>
+                        <div class="menu-text">下载全部诗词</div>
+                        <div class="menu-arrow">›</div>
+                    </div>
                 </div>
 
                 <div class="menu-list">
@@ -1188,7 +1248,7 @@
 
                 <div class="about-section">
                     <div class="about-logo">毛泽东诗词鉴赏</div>
-                    <div class="about-version">Version 1.0.0</div>
+                    <div class="about-version">Version 1.1.0</div>
                     <div class="about-copyright">仅供学习研究使用</div>
                 </div>
             </div>
@@ -1991,6 +2051,16 @@
                     <span class="detail-tag">🏛️ ${poem.period}</span>
                 </div>
                 <div class="detail-content">${poem.content}</div>
+                <div class="detail-actions">
+                    <button class="action-btn" onclick="downloadPoem(${poem.id})">
+                        <span class="action-icon">📥</span>
+                        <span class="action-text">下载此诗</span>
+                    </button>
+                    <button class="action-btn" onclick="sharePoem(${poem.id})">
+                        <span class="action-icon">📤</span>
+                        <span class="action-text">分享</span>
+                    </button>
+                </div>
                 <div class="collapse-section open">
                     <div class="collapse-header" onclick="toggleCollapse(this)">
                         <div class="collapse-title">📜 创作背景</div>
@@ -2026,6 +2096,95 @@
         function toggleCollapse(header) {
             const section = header.parentElement;
             section.classList.toggle('open');
+        }
+
+        function downloadPoem(id) {
+            const poem = poems.find(p => p.id === id);
+            if (!poem) return;
+
+            const content = `${poem.title}\n\n` +
+                `【创作年代】${poem.year}年\n` +
+                `【历史时期】${poem.period}\n\n` +
+                `【诗词原文】\n${poem.content}\n\n` +
+                `【创作背景】\n${poem.background}\n\n` +
+                `【思想内涵】\n${poem.thought}\n\n` +
+                `——————————\n` +
+                `毛泽东诗词鉴赏App`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${poem.title}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('下载成功');
+        }
+
+        function sharePoem(id) {
+            const poem = poems.find(p => p.id === id);
+            if (!poem) return;
+
+            const shareText = `${poem.title}\n\n${poem.content}\n\n—— 毛泽东 ${poem.year}年作`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: poem.title,
+                    text: shareText
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showToast('已复制到剪贴板');
+                }).catch(() => {
+                    showToast('复制失败');
+                });
+            }
+        }
+
+        function downloadAllPoems() {
+            let content = '毛泽东诗词全集\n';
+            content += '共' + poems.length + '首\n';
+            content += '——————————\n\n';
+
+            poems.forEach((poem, index) => {
+                content += `【第${index + 1}首】${poem.title}\n`;
+                content += `创作年代：${poem.year}年\n`;
+                content += `历史时期：${poem.period}\n\n`;
+                content += `${poem.content}\n\n`;
+                content += `【创作背景】\n${poem.background}\n\n`;
+                content += `【思想内涵】\n${poem.thought}\n`;
+                content += '\n——————————\n\n';
+            });
+
+            content += '\n毛泽东诗词鉴赏App\n';
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '毛泽东诗词全集.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('下载成功');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
         }
 
         function init() {
